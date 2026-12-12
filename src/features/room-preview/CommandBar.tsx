@@ -8,11 +8,12 @@ import {
   Target,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PREVIEW_CASE_HEADER } from '@/data/roomPreviewMock';
 import { SettingsPopover } from '@/features/room-preview/SettingsPopover';
+import type { PlayerRoomCaseHeader } from '@/services/playerSessionRepository';
 import type { ActiveRoomPanel, RoomSettings } from '@/types/roomPreview';
 
 interface CommandBarProps {
+  caseHeader: PlayerRoomCaseHeader;
   completedMissionsCount: number;
   totalMissionsCount: number;
   newEvidenceCount: number;
@@ -29,6 +30,7 @@ interface CommandBarProps {
 }
 
 export function CommandBar({
+  caseHeader,
   completedMissionsCount,
   totalMissionsCount,
   newEvidenceCount,
@@ -63,16 +65,16 @@ export function CommandBar({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="truncate font-serif text-sm font-semibold text-ink-primary sm:text-base">
-                {PREVIEW_CASE_HEADER.caseTitle}
+                {caseHeader.caseTitle}
               </span>
               <span className="hidden rounded border border-brass/40 bg-brass/12 px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-brass-soft uppercase sm:inline-block">
-                {PREVIEW_CASE_HEADER.currentStageLabel}
+                {caseHeader.currentStageLabel}
               </span>
             </div>
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-ink-muted">
-              <span>{PREVIEW_CASE_HEADER.caseCode}</span>
+              <span>{caseHeader.caseCode}</span>
               <span>·</span>
-              <span>PREVIEW STUDIO</span>
+              <span>PHÒNG XEM TRƯỚC</span>
             </div>
           </div>
         </div>
@@ -90,10 +92,10 @@ export function CommandBar({
             </span>
             <div className="min-w-0">
               <p className="font-mono text-[10px] font-semibold tracking-[0.15em] text-brass-soft uppercase">
-                Nhiệm vụ hiện tại · {PREVIEW_CASE_HEADER.currentStageLabel}
+                Nhiệm vụ hiện tại · {caseHeader.currentStageLabel}
               </p>
               <p className="truncate text-xs font-semibold text-ink-primary">
-                {PREVIEW_CASE_HEADER.currentMissionTitle}
+                {caseHeader.currentMissionTitle}
               </p>
             </div>
           </div>

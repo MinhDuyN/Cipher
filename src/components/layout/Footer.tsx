@@ -73,7 +73,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-hairline pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Cipher Investigation Platform.</p>
-          <p className="font-mono">Community Detective Archive · Local Foundation</p>
+          <p className="font-mono">Kho hồ sơ trinh thám cộng đồng · Bản nền tảng</p>
         </div>
       </div>
     </footer>

@@ -11,7 +11,7 @@ export function HowToPlaySection({ steps }: HowToPlaySectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="03"
-          eyebrow="Investigation Flow"
+          eyebrow="Quy trình điều tra"
           title="Cách điều tra một vụ án trên Cipher"
           description="Quy trình điều tra được xây dựng mạch lạc để người chơi tập trung hoàn toàn vào việc đọc chứng cứ, đối chiếu dữ kiện và suy luận."
         />

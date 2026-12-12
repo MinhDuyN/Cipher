@@ -14,7 +14,7 @@ export function HeroSection() {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-charcoal/90 px-3 py-1 font-mono text-[11px] tracking-[0.16em] text-brass-soft uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-brass" aria-hidden="true" />
-            Community Detective Investigation Platform
+            Nền tảng Điều tra Trinh thám Cộng đồng
           </div>
 
           <h1 className="mt-6 font-serif text-4xl font-semibold leading-[1.15] tracking-tight text-ink-primary sm:text-5xl lg:text-6xl">

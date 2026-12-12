@@ -15,7 +15,7 @@ export function PublicCharactersSection({ characters }: PublicCharactersSectionP
     <section className="space-y-8">
       <SectionHeader
         index="02"
-        eyebrow="Persons of Interest"
+        eyebrow="Nhân vật liên quan"
         title="Nhân vật công khai trong hồ sơ"
         description="Danh sách 6 hồ sơ nhân vật ở mức thông tin được phép công khai trước khi bắt đầu điều tra. Chi tiết lời khai và quan hệ ẩn chỉ mở trong quá trình chơi."
       />

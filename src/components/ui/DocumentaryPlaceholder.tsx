@@ -93,8 +93,8 @@ export function DocumentaryPlaceholder({
 
       {/* Bottom documentary reference bar */}
       <div className="relative z-10 flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-        <span>Documentary Archive</span>
-        <span>35mm · Natural Light</span>
+        <span>Kho tư liệu hiện trường</span>
+        <span>Ảnh tư liệu · Ánh sáng tự nhiên</span>
       </div>
     </div>
   );

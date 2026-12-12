@@ -8,29 +8,39 @@ import {
   PinOff,
   X,
 } from 'lucide-react';
-import { EVIDENCE_CATEGORY_META } from '@/data/roomPreviewMock';
+import { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 import type {
   EvidenceCategory,
-  EvidenceStatus,
-  PreviewEvidenceItem,
-} from '@/types/roomPreview';
+  PlayerEvidenceDTO,
+  PlayerEvidenceProgressStatus,
+  SessionEvidenceState,
+} from '@/types/domain';
 
 interface EvidenceLibraryPanelProps {
-  evidenceItems: PreviewEvidenceItem[];
+  evidenceItems: readonly PlayerEvidenceDTO[];
+  evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
   onOpenViewer: (id: string) => void;
   onTogglePin: (id: string) => void;
   onClose: () => void;
 }
 
-const STATUS_BADGE_STYLE: Record<EvidenceStatus, string> = {
+const STATUS_BADGE_STYLE: Record<PlayerEvidenceProgressStatus, string> = {
   LOCKED: 'border-hairline bg-obsidian text-[#7B8291]',
   NEW: 'border-[#C85454] bg-[#B84A4A] text-white',
   VIEWED: 'border-hairline-strong bg-[#202631] text-[#CDD2DB]',
   PINNED: 'border-brass/60 bg-brass/18 text-[#E8C99B]',
 };
 
+const STATUS_BADGE_LABEL: Record<PlayerEvidenceProgressStatus, string> = {
+  LOCKED: 'ĐÃ KHÓA',
+  NEW: 'MỚI',
+  VIEWED: 'ĐÃ XEM',
+  PINNED: 'ĐÃ GHIM',
+};
+
 export function EvidenceLibraryPanel({
   evidenceItems,
+  evidenceStates,
   onOpenViewer,
   onTogglePin,
   onClose,
@@ -47,7 +57,16 @@ export function EvidenceLibraryPanel({
     other: true,
   });
 
-  const unlockedCount = evidenceItems.filter((item) => item.status !== 'LOCKED').length;
+  const getEffectiveStatus = (
+    item: PlayerEvidenceDTO,
+  ): PlayerEvidenceProgressStatus => {
+    if (item.status === 'LOCKED') return 'LOCKED';
+    return evidenceStates[item.id]?.status ?? item.status;
+  };
+
+  const unlockedCount = evidenceItems.filter(
+    (item) => item.status !== 'LOCKED',
+  ).length;
 
   const toggleCategory = (key: EvidenceCategory) => {
     setExpandedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -61,7 +80,7 @@ export function EvidenceLibraryPanel({
       <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">
-            Evidence Catalog · Preview
+            Danh mục chứng cứ · Xem trước
           </p>
           <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
             Thư viện chứng cứ ({unlockedCount}/{evidenceItems.length} đã mở)
@@ -82,7 +101,9 @@ export function EvidenceLibraryPanel({
           const groupItems = evidenceItems.filter(
             (item) => item.category === category.key,
           );
-          const newCount = groupItems.filter((item) => item.status === 'NEW').length;
+          const newCount = groupItems.filter(
+            (item) => getEffectiveStatus(item) === 'NEW',
+          ).length;
           const isExpanded = expandedCategories[category.key];
 
           return (
@@ -110,7 +131,7 @@ export function EvidenceLibraryPanel({
                 <div className="flex shrink-0 items-center gap-1.5">
                   {newCount > 0 && (
                     <span className="rounded bg-[#B84A4A] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                      {newCount} NEW
+                      {newCount} MỚI
                     </span>
                   )}
                   <span className="rounded border border-hairline bg-charcoal px-2 py-0.5 font-mono text-[11px] font-medium text-ink-secondary">
@@ -127,8 +148,9 @@ export function EvidenceLibraryPanel({
                     </p>
                   ) : (
                     groupItems.map((item) => {
+                      const effectiveStatus = getEffectiveStatus(item);
                       const isLocked = item.status === 'LOCKED';
-                      const isPinned = item.status === 'PINNED';
+                      const isPinned = effectiveStatus === 'PINNED';
 
                       return (
                         <article
@@ -137,7 +159,7 @@ export function EvidenceLibraryPanel({
                             'rounded-md border p-3.5 transition-colors',
                             isLocked
                               ? 'border-hairline bg-obsidian/45'
-                              : item.status === 'NEW'
+                              : effectiveStatus === 'NEW'
                                 ? 'border-[#B84A4A]/50 bg-obsidian/90'
                                 : 'border-hairline-strong bg-obsidian/90 hover:border-brass/60',
                           ].join(' ')}
@@ -153,16 +175,16 @@ export function EvidenceLibraryPanel({
                                   isLocked ? 'text-ink-muted' : 'text-ink-primary',
                                 ].join(' ')}
                               >
-                                {item.title}
+                                {isLocked ? 'Chứng cứ chưa mở khóa' : item.title}
                               </h4>
                             </div>
                             <span
                               className={[
                                 'shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase',
-                                STATUS_BADGE_STYLE[item.status],
+                                STATUS_BADGE_STYLE[effectiveStatus],
                               ].join(' ')}
                             >
-                              {item.status}
+                              {STATUS_BADGE_LABEL[effectiveStatus]}
                             </span>
                           </div>
 
@@ -172,7 +194,7 @@ export function EvidenceLibraryPanel({
                               isLocked ? 'text-[#7B8291]' : 'text-ink-secondary',
                             ].join(' ')}
                           >
-                            {item.summary}
+                            {isLocked ? item.genericNotice : item.summary}
                           </p>
 
                           <div className="mt-3 flex items-center gap-2">

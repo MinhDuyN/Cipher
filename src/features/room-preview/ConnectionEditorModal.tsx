@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link2, Trash2, X } from 'lucide-react';
-import { CONNECTION_LABEL_PRESETS } from '@/data/roomPreviewMock';
-import type { EvidenceConnection } from '@/types/roomPreview';
+import type { SessionBoardConnection } from '@/types/domain';
 
 interface ConnectionEditorModalProps {
-  connection: EvidenceConnection;
+  connection: SessionBoardConnection;
   fromCode: string;
   toCode: string;
+  labelPresets: readonly string[];
   onSaveLabel: (connectionId: string, label: string) => void;
   onDelete: (connectionId: string) => void;
   onClose: () => void;
@@ -17,6 +17,7 @@ export function ConnectionEditorModal({
   connection,
   fromCode,
   toCode,
+  labelPresets,
   onSaveLabel,
   onDelete,
   onClose,
@@ -97,7 +98,7 @@ export function ConnectionEditorModal({
               Gợi ý nhanh
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {CONNECTION_LABEL_PRESETS.map((preset) => (
+              {labelPresets.map((preset) => (
                 <button
                   key={preset}
                   type="button"

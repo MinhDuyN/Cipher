@@ -1,5 +1,4 @@
 import type {
-  EvidenceCategory,
   EvidenceConnection,
   PreviewConclusionOption,
   PreviewEvidenceItem,
@@ -16,18 +15,7 @@ import type {
  *   answer keys, future mission titles, or Owner Master Script content.
  */
 
-export const EVIDENCE_CATEGORY_META: {
-  key: EvidenceCategory;
-  label: string;
-}[] = [
-  { key: 'character', label: 'Hồ sơ nhân vật' },
-  { key: 'documents_records', label: 'Giấy tờ & biên bản' },
-  { key: 'forensic_exam', label: 'Hồ sơ khám nghiệm' },
-  { key: 'logs_timeline', label: 'Nhật ký & dữ liệu thời gian' },
-  { key: 'scene_photos', label: 'Hình ảnh hiện trường' },
-  { key: 'technical_docs', label: 'Tài liệu kỹ thuật' },
-  { key: 'other', label: 'Khác' },
-];
+export { EVIDENCE_CATEGORY_META } from '@/constants/evidenceCategories';
 
 export const CONNECTION_LABEL_PRESETS: string[] = [
   'Khớp mốc thời gian',
@@ -41,7 +29,7 @@ export const PREVIEW_CASE_HEADER = {
   caseTitle: 'NGƯỜI ĐƯỢC MỞ CỬA',
   badge: 'STUDIO PREVIEW · MOCK DATA',
   currentStageLabel: 'Chặng 2 / 4',
-  currentMissionTitle: 'Đối chiếu mốc thời gian tiếp cận khu vực hành lang (Mẫu Preview)',
+  currentMissionTitle: 'Đối chiếu mốc thời gian tiếp cận khu vực hành lang (Mẫu xem trước)',
 };
 
 export const INITIAL_PREVIEW_MISSIONS: PreviewMission[] = [
@@ -50,7 +38,7 @@ export const INITIAL_PREVIEW_MISSIONS: PreviewMission[] = [
     stageNumber: 1,
     stageLabel: 'Chặng 1',
     status: 'completed',
-    title: 'Tiếp nhận hồ sơ mở đầu (Mẫu Preview)',
+    title: 'Tiếp nhận hồ sơ mở đầu (Mẫu xem trước)',
     objective:
       'Đọc biên bản ghi nhận ban đầu và kiểm tra ảnh tư liệu lối vào trong bộ dữ liệu mẫu.',
     completedNote: 'Đã xác nhận hoàn thành trong phiên Preview.',
@@ -64,7 +52,7 @@ export const INITIAL_PREVIEW_MISSIONS: PreviewMission[] = [
     stageNumber: 2,
     stageLabel: 'Chặng 2 · Nhiệm vụ hiện tại',
     status: 'current',
-    title: 'Đối chiếu mốc thời gian tiếp cận khu vực hành lang (Mẫu Preview)',
+    title: 'Đối chiếu mốc thời gian tiếp cận khu vực hành lang (Mẫu xem trước)',
     objective:
       'Ghim các chứng cứ liên quan lên bảng, tạo liên kết giữa nhật ký thời gian và tài liệu mẫu để kiểm chứng giả thuyết.',
     checklist: [
@@ -91,12 +79,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-01',
     code: 'PREV-01',
-    title: 'Biên bản ghi nhận ban đầu (Mẫu Preview)',
+    title: 'Biên bản ghi nhận ban đầu (Mẫu xem trước)',
     category: 'documents_records',
     status: 'PINNED',
     summary:
       'Tài liệu mẫu mô phỏng biên bản ghi nhận trạng thái cửa ra vào không có dấu vết cạy phá.',
-    documentTypeLabel: 'Giấy tờ & biên bản · Mẫu Preview',
+    documentTypeLabel: 'Giấy tờ & biên bản · Mẫu xem trước',
     timestampLabel: '21:15 · Dữ liệu mẫu',
     visualHint: 'TÀI LIỆU LƯU TRỮ — MẪU PREVIEW (DOCUMENTARY SCAN)',
     previewContent: [
@@ -109,12 +97,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-02',
     code: 'PREV-02',
-    title: 'Ảnh hiện trường lối vào hành lang (Mẫu Preview)',
+    title: 'Ảnh hiện trường lối vào hành lang (Mẫu xem trước)',
     category: 'scene_photos',
     status: 'PINNED',
     summary:
       'Khung ảnh tư liệu mẫu minh họa góc chụp hiện trường theo phong cách Documentary Crime Photography.',
-    documentTypeLabel: 'Hình ảnh hiện trường · Mẫu Preview',
+    documentTypeLabel: 'Hình ảnh hiện trường · Mẫu xem trước',
     timestampLabel: '21:28 · Dữ liệu mẫu',
     visualHint: 'ẢNH HIỆN TRƯỜNG MẪU — CHỜ ASSETS CHÍNH THỨC',
     previewContent: [
@@ -127,12 +115,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-03',
     code: 'PREV-03',
-    title: 'Nhật ký truy cập thẻ từ tầng 04 (Mẫu Preview)',
+    title: 'Nhật ký truy cập thẻ từ tầng 04 (Mẫu xem trước)',
     category: 'logs_timeline',
     status: 'PINNED',
     summary:
       'Bảng trích xuất mốc thời gian mẫu ghi nhận lượt quẹt thẻ trong khung giờ buổi tối.',
-    documentTypeLabel: 'Nhật ký & dữ liệu thời gian · Mẫu Preview',
+    documentTypeLabel: 'Nhật ký & dữ liệu thời gian · Mẫu xem trước',
     timestampLabel: '20:40 – 21:20 · Dữ liệu mẫu',
     visualHint: 'TRÍCH XUẤT NHẬT KÝ THỜI GIAN — MẪU PREVIEW',
     previewContent: [
@@ -146,12 +134,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-04',
     code: 'PREV-04',
-    title: 'Hồ sơ đối tượng thử nghiệm 01 (Mẫu Preview)',
+    title: 'Hồ sơ đối tượng thử nghiệm 01 (Mẫu xem trước)',
     category: 'character',
     status: 'NEW',
     summary:
-      'Hồ sơ nhân vật thử nghiệm mới mở khóa để kiểm thử nhãn NEW, danh mục mở rộng và thao tác ghim.',
-    documentTypeLabel: 'Hồ sơ nhân vật · Mẫu Preview',
+      'Hồ sơ nhân vật thử nghiệm mới mở khóa để kiểm thử nhãn MỚI, danh mục mở rộng và thao tác ghim.',
+    documentTypeLabel: 'Hồ sơ nhân vật · Mẫu xem trước',
     timestampLabel: 'Vừa mở khóa · Dữ liệu mẫu',
     visualHint: 'CHÂN DUNG TƯ LIỆU MẪU — ĐỐI TƯỢNG THỬ NGHIỆM 01',
     previewContent: [
@@ -164,12 +152,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-05',
     code: 'PREV-05',
-    title: 'Ghi chú vật chứng thu giữ tại quầy (Mẫu Preview)',
+    title: 'Ghi chú vật chứng thu giữ tại quầy (Mẫu xem trước)',
     category: 'other',
     status: 'NEW',
     summary:
       'Phiếu niêm phong vật chứng mẫu vừa mở khóa, sẵn sàng để xem trong Document Viewer hoặc ghim lên bảng.',
-    documentTypeLabel: 'Khác · Mẫu Preview',
+    documentTypeLabel: 'Khác · Mẫu xem trước',
     timestampLabel: 'Vừa mở khóa · Dữ liệu mẫu',
     visualHint: 'PHIẾU NIÊM PHONG VẬT CHỨNG — MẪU PREVIEW',
     previewContent: [
@@ -182,12 +170,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-06',
     code: 'PREV-06',
-    title: 'Hồ sơ đối tượng thử nghiệm 02 (Mẫu Preview)',
+    title: 'Hồ sơ đối tượng thử nghiệm 02 (Mẫu xem trước)',
     category: 'character',
     status: 'VIEWED',
     summary:
-      'Hồ sơ nhân vật mẫu ở trạng thái đã xem (chưa ghim lên bảng) để kiểm thử trạng thái VIEWED.',
-    documentTypeLabel: 'Hồ sơ nhân vật · Mẫu Preview',
+      'Hồ sơ nhân vật mẫu ở trạng thái đã xem (chưa ghim lên bảng) để kiểm thử trạng thái ĐÃ XEM.',
+    documentTypeLabel: 'Hồ sơ nhân vật · Mẫu xem trước',
     timestampLabel: 'Đã xem · Dữ liệu mẫu',
     visualHint: 'CHÂN DUNG TƯ LIỆU MẪU — ĐỐI TƯỢNG THỬ NGHIỆM 02',
     previewContent: [
@@ -200,12 +188,12 @@ export const INITIAL_PREVIEW_EVIDENCE: PreviewEvidenceItem[] = [
   {
     id: 'prev-07',
     code: 'PREV-07',
-    title: 'Bản vẽ sơ đồ khóa cửa cơ học (Mẫu Preview)',
+    title: 'Bản vẽ sơ đồ khóa cửa cơ học (Mẫu xem trước)',
     category: 'technical_docs',
     status: 'VIEWED',
     summary:
       'Tài liệu kỹ thuật mẫu mô tả nguyên lý hoạt động của chốt khóa cơ học trong hệ thống cửa.',
-    documentTypeLabel: 'Tài liệu kỹ thuật · Mẫu Preview',
+    documentTypeLabel: 'Tài liệu kỹ thuật · Mẫu xem trước',
     timestampLabel: 'Đã xem · Dữ liệu mẫu',
     visualHint: 'SƠ ĐỒ KỸ THUẬT MẪU — CHỜ TÀI LIỆU CHÍNH THỨC',
     previewContent: [
@@ -261,19 +249,19 @@ export const PREVIEW_SUSPECT_OPTIONS: PreviewSuspectOption[] = [
   {
     id: 'suspect-preview-1',
     code: 'ĐT-MẪU-01',
-    label: 'Đối tượng thử nghiệm 01 (Preview)',
+    label: 'Đối tượng thử nghiệm 01 (Xem trước)',
     roleNote: 'Lựa chọn mẫu kiểm thử giao diện kết luận',
   },
   {
     id: 'suspect-preview-2',
     code: 'ĐT-MẪU-02',
-    label: 'Đối tượng thử nghiệm 02 (Preview)',
+    label: 'Đối tượng thử nghiệm 02 (Xem trước)',
     roleNote: 'Lựa chọn mẫu kiểm thử giao diện kết luận',
   },
   {
     id: 'suspect-preview-3',
     code: 'ĐT-MẪU-03',
-    label: 'Đối tượng thử nghiệm 03 (Preview)',
+    label: 'Đối tượng thử nghiệm 03 (Xem trước)',
     roleNote: 'Lựa chọn mẫu kiểm thử giao diện kết luận',
   },
 ];
@@ -282,19 +270,19 @@ export const PREVIEW_CONCLUSION_OPTIONS: PreviewConclusionOption[] = [
   {
     id: 'concl-preview-1',
     code: 'KL-MẪU-A',
-    label: 'Mâu thuẫn mốc thời gian tiếp cận (Mẫu Preview)',
+    label: 'Mâu thuẫn mốc thời gian tiếp cận (Mẫu xem trước)',
     description: 'Đối chiếu dữ liệu thời gian cho thấy có sự sai lệch so với lời khai mẫu.',
   },
   {
     id: 'concl-preview-2',
     code: 'KL-MẪU-B',
-    label: 'Liên hệ với cơ chế mở cửa từ bên trong (Mẫu Preview)',
+    label: 'Liên hệ với cơ chế mở cửa từ bên trong (Mẫu xem trước)',
     description: 'Chứng cứ mẫu gợi ý cửa được mở thủ công mà không dùng thẻ từ.',
   },
   {
     id: 'concl-preview-3',
     code: 'KL-MẪU-C',
-    label: 'Trùng khớp vị trí xuất hiện tại khu vực hành lang (Mẫu Preview)',
+    label: 'Trùng khớp vị trí xuất hiện tại khu vực hành lang (Mẫu xem trước)',
     description: 'Nhiều nguồn tư liệu mẫu cùng ghi nhận sự hiện diện tại một khung giờ.',
   },
 ];

@@ -1,30 +1,84 @@
+import { HOW_TO_PLAY_STEPS } from '@/data/howToPlay';
 import { MOCK_CASE_DETAILS, MOCK_CASE_SUMMARIES } from '@/data/mockCases';
-import type { CaseDetail, CaseStatus, CaseSummary } from '@/types/case';
+import { assertNotAborted, type RequestOptions } from '@/services/asyncTypes';
+import type {
+  CaseDetail,
+  CaseStatus,
+  CaseSummary,
+  HowToPlayStep,
+} from '@/types/case';
 
 /**
- * Data access boundary for case catalogue and case detail.
+ * Player-facing Public Case Repository boundary (Task A3).
  *
- * Build 01 uses in-memory mock data.
- * In future builds, this module can be swapped to Supabase queries / Edge Functions
- * without rewriting UI components.
+ * Security rule:
+ * - Only exposes PUBLIC, non-spoiler catalogue and case introduction DTOs.
+ * - Mock implementation conforms to the exact same async contract that a future
+ *   Supabase / API adapter will implement, so UI components require no rewrite.
  */
-export const caseRepository = {
-  listCases(filter?: CaseStatus | 'all'): CaseSummary[] {
-    if (!filter || filter === 'all') {
-      return MOCK_CASE_SUMMARIES;
-    }
-    return MOCK_CASE_SUMMARIES.filter((item) => item.status === filter);
+export interface CaseRepository {
+  listCases(
+    filter?: CaseStatus | 'all',
+    options?: RequestOptions,
+  ): Promise<CaseSummary[]>;
+  getFeaturedCase(options?: RequestOptions): Promise<CaseSummary | null>;
+  getCaseBySlug(
+    slug: string,
+    options?: RequestOptions,
+  ): Promise<CaseDetail | null>;
+  getHowToPlaySteps(options?: RequestOptions): Promise<HowToPlayStep[]>;
+}
+
+export const mockCaseRepository: CaseRepository = {
+  async listCases(filter = 'all', options) {
+    assertNotAborted(options?.signal);
+    const items =
+      filter === 'all'
+        ? MOCK_CASE_SUMMARIES
+        : MOCK_CASE_SUMMARIES.filter((item) => item.status === filter);
+    return items.map((item) => ({
+      ...item,
+      tags: [...item.tags],
+      metrics: { ...item.metrics },
+    }));
   },
 
-  getFeaturedCase(): CaseSummary | undefined {
-    return (
-      MOCK_CASE_SUMMARIES.find((item) => item.featured) ?? MOCK_CASE_SUMMARIES[0]
-    );
+  async getFeaturedCase(options) {
+    assertNotAborted(options?.signal);
+    const found =
+      MOCK_CASE_SUMMARIES.find((item) => item.featured) ??
+      MOCK_CASE_SUMMARIES[0] ??
+      null;
+    if (!found) return null;
+    return {
+      ...found,
+      tags: [...found.tags],
+      metrics: { ...found.metrics },
+    };
   },
 
-  getCaseBySlug(slug: string): CaseDetail | undefined {
-    return MOCK_CASE_DETAILS.find(
-      (item) => item.slug.toLowerCase() === slug.toLowerCase(),
-    );
+  async getCaseBySlug(slug, options) {
+    assertNotAborted(options?.signal);
+    const found =
+      MOCK_CASE_DETAILS.find(
+        (item) => item.slug.toLowerCase() === slug.toLowerCase(),
+      ) ?? null;
+    if (!found) return null;
+    return {
+      ...found,
+      tags: [...found.tags],
+      metrics: { ...found.metrics },
+      publicBriefing: [...found.publicBriefing],
+      investigationScope: [...found.investigationScope],
+      publicCharacters: found.publicCharacters.map((c) => ({ ...c })),
+      playModesNotice: { ...found.playModesNotice },
+    };
+  },
+
+  async getHowToPlaySteps(options) {
+    assertNotAborted(options?.signal);
+    return HOW_TO_PLAY_STEPS.map((step) => ({ ...step }));
   },
 };
+
+export const caseRepository: CaseRepository = mockCaseRepository;

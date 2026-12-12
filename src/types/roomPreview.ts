@@ -1,14 +1,24 @@
-export type EvidenceStatus = 'LOCKED' | 'NEW' | 'VIEWED' | 'PINNED';
+import type {
+  BoardPosition,
+  EvidenceCategory,
+  PlayerEvidenceProgressStatus,
+} from '@/types/domain/evidence';
+import type {
+  MissionChecklistItem,
+  PlayerMissionDTO,
+} from '@/types/domain/mission';
 
-export type EvidenceCategory =
-  | 'character'
-  | 'documents_records'
-  | 'forensic_exam'
-  | 'logs_timeline'
-  | 'scene_photos'
-  | 'technical_docs'
-  | 'other';
+/**
+ * Room Preview UI types (Build 02.1 compatibility).
+ * Reuses standardized domain enums and DTO shapes from '@/types/domain/*'.
+ */
+export type EvidenceStatus = PlayerEvidenceProgressStatus;
+export type { EvidenceCategory, MissionChecklistItem };
 
+/**
+ * Build 02.1 UI Preview model (combines preview mock metadata + local board state).
+ * Production gameplay separates EvidenceDefinition from SessionEvidenceState (see '@/types/domain/evidence').
+ */
 export interface PreviewEvidenceItem {
   id: string;
   code: string;
@@ -20,11 +30,7 @@ export interface PreviewEvidenceItem {
   timestampLabel: string;
   previewContent: string[];
   visualHint: string;
-  boardPosition: {
-    x: number;
-    y: number;
-    rotation: number;
-  };
+  boardPosition: BoardPosition;
 }
 
 export interface EvidenceConnection {
@@ -34,42 +40,11 @@ export interface EvidenceConnection {
   label: string;
 }
 
-export interface MissionChecklistItem {
-  id: string;
-  label: string;
-  done: boolean;
-}
-
 /**
  * Discriminated mission union mirroring server-authorized payloads:
  * locked future chapters carry NO title, description, objectives, or puzzle details.
  */
-export type PreviewMission =
-  | {
-      id: string;
-      stageNumber: number;
-      stageLabel: string;
-      status: 'completed';
-      title: string;
-      objective: string;
-      completedNote: string;
-      checklist: MissionChecklistItem[];
-    }
-  | {
-      id: string;
-      stageNumber: number;
-      stageLabel: string;
-      status: 'current';
-      title: string;
-      objective: string;
-      checklist: MissionChecklistItem[];
-    }
-  | {
-      id: string;
-      stageNumber: number;
-      status: 'locked';
-      genericNotice: string;
-    };
+export type PreviewMission = PlayerMissionDTO;
 
 export interface PreviewSuspectOption {
   id: string;

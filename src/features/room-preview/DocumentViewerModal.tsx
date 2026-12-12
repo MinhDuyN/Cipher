@@ -9,21 +9,27 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
-import type { PreviewEvidenceItem } from '@/types/roomPreview';
+import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
 
 interface DocumentViewerModalProps {
-  item: PreviewEvidenceItem;
+  item: UnlockedPlayerEvidenceDTO;
+  isPinned: boolean;
   onTogglePin: (id: string) => void;
   onClose: () => void;
 }
 
 export function DocumentViewerModal({
   item,
+  isPinned,
   onTogglePin,
   onClose,
 }: DocumentViewerModalProps) {
   const [docZoom, setDocZoom] = useState(1);
-  const isPinned = item.status === 'PINNED';
+  const primaryAssetUrl = item.assetSignedUrls[0] ?? null;
+  const paragraphs = item.contentMarkdown
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -40,7 +46,7 @@ export function DocumentViewerModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={`Document Viewer — ${item.code}`}
+      aria-label={`Trình xem tài liệu — ${item.code}`}
       onClick={onClose}
     >
       <div
@@ -56,7 +62,7 @@ export function DocumentViewerModal({
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-status-open/40 bg-status-open/10 px-2 py-0.5 font-mono text-[10px] font-medium text-status-open uppercase">
                 <CheckCircle2 className="h-3 w-3" />
-                {isPinned ? 'PINNED · ĐÃ XEM' : 'VIEWED · ĐÃ XEM'}
+                {isPinned ? 'ĐÃ GHIM · ĐÃ XEM' : 'ĐÃ XEM'}
               </span>
               <span className="font-mono text-[11px] text-ink-muted">
                 {item.documentTypeLabel}
@@ -131,7 +137,7 @@ export function DocumentViewerModal({
               type="button"
               onClick={onClose}
               className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary transition-colors hover:text-ink-primary"
-              aria-label="Đóng Document Viewer"
+              aria-label="Đóng trình xem tài liệu"
             >
               <X className="h-4 w-4" />
             </button>
@@ -155,27 +161,37 @@ export function DocumentViewerModal({
               </div>
 
               <div className="my-auto flex flex-col items-center text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-brass/80">
-                  <Camera className="h-5 w-5" />
-                </div>
-                <p className="mt-3 max-w-md font-mono text-xs tracking-wide text-ink-secondary">
-                  {item.visualHint}
-                </p>
+                {primaryAssetUrl ? (
+                  <img
+                    src={primaryAssetUrl}
+                    alt={item.title}
+                    className="max-h-64 w-full rounded object-contain"
+                  />
+                ) : (
+                  <>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline-strong bg-obsidian/70 text-brass/80">
+                      <Camera className="h-5 w-5" />
+                    </div>
+                    <p className="mt-3 max-w-md font-mono text-xs tracking-wide text-ink-secondary">
+                      {item.documentTypeLabel}
+                    </p>
+                  </>
+                )}
               </div>
 
               <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-                <span>Evidence Board Studio · Document Viewer</span>
-                <span>Preview Mock Asset</span>
+                <span>Phòng Điều Tra · Trình xem tài liệu</span>
+                <span>Tư liệu mẫu xem trước</span>
               </div>
             </div>
 
             {/* Archival Transcript / Notes Sheet */}
             <div className="rounded border border-hairline bg-charcoal p-6 sm:p-7">
               <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-brass uppercase">
-                Nội dung tài liệu (Dữ liệu Preview)
+                Nội dung tài liệu (Dữ liệu xem trước)
               </p>
               <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
-                {item.previewContent.map((line, index) => (
+                {paragraphs.map((line, index) => (
                   <p
                     key={index}
                     className={

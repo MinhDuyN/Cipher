@@ -12,8 +12,8 @@ interface CaseFilterBarProps {
 
 const FILTER_OPTIONS: { value: CaseFilterValue; label: string }[] = [
   { value: 'all', label: 'Tất cả hồ sơ' },
-  { value: 'preview', label: 'Preview' },
-  { value: 'coming_soon', label: 'Coming Soon' },
+  { value: 'preview', label: 'Xem trước' },
+  { value: 'coming_soon', label: 'Sắp ra mắt' },
 ];
 
 export function CaseFilterBar({

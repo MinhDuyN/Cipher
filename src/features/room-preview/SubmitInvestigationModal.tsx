@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,35 +9,93 @@ import {
   Square,
   X,
 } from 'lucide-react';
-import {
-  PREVIEW_CONCLUSION_OPTIONS,
-  PREVIEW_SUSPECT_OPTIONS,
-} from '@/data/roomPreviewMock';
-import type { PreviewEvidenceItem } from '@/types/roomPreview';
+import { useAsyncMutation } from '@/hooks/useAsyncMutation';
+import type {
+  MissionSubmissionRequest,
+  MissionSubmissionResponse,
+  SessionEvidenceState,
+  UnlockedPlayerEvidenceDTO,
+} from '@/types/domain';
+import type {
+  PreviewConclusionOption,
+  PreviewSuspectOption,
+} from '@/types/roomPreview';
 
 interface SubmitInvestigationModalProps {
-  unlockedEvidence: PreviewEvidenceItem[];
+  sessionId: string;
+  caseVersionId: string;
+  missionId: string;
+  unlockedEvidence: readonly UnlockedPlayerEvidenceDTO[];
+  evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
+  suspectOptions: readonly PreviewSuspectOption[];
+  conclusionOptions: readonly PreviewConclusionOption[];
+  onSubmitInvestigation: (
+    request: MissionSubmissionRequest,
+    signal: AbortSignal,
+  ) => Promise<MissionSubmissionResponse>;
   onClose: () => void;
 }
 
 export function SubmitInvestigationModal({
+  sessionId,
+  caseVersionId,
+  missionId,
   unlockedEvidence,
+  evidenceStates,
+  suspectOptions,
+  conclusionOptions,
+  onSubmitInvestigation,
   onClose,
 }: SubmitInvestigationModalProps) {
   const [step, setStep] = useState<'select' | 'review' | 'confirmed'>('select');
   const [selectedSuspectId, setSelectedSuspectId] = useState<string>(
-    PREVIEW_SUSPECT_OPTIONS[0]?.id ?? '',
+    suspectOptions[0]?.id ?? '',
   );
   const [selectedEvidenceIds, setSelectedEvidenceIds] = useState<string[]>(() =>
     unlockedEvidence
-      .filter((item) => item.status === 'PINNED')
+      .filter((item) => (evidenceStates[item.id]?.status ?? item.status) === 'PINNED')
       .slice(0, 2)
       .map((item) => item.id),
   );
   const [selectedConclusionId, setSelectedConclusionId] = useState<string>(
-    PREVIEW_CONCLUSION_OPTIONS[0]?.id ?? '',
+    conclusionOptions[0]?.id ?? '',
   );
   const [optionalNote, setOptionalNote] = useState('');
+
+  const {
+    state: submitState,
+    execute: executeSubmit,
+    reset: resetSubmit,
+  } = useAsyncMutation(onSubmitInvestigation, {
+    errorMessage: 'Không thể gửi kết quả điều tra lúc này. Vui lòng thử lại.',
+  });
+
+  const clientRequestIdRef = useRef<string>(
+    `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  );
+
+  const isSubmitting = submitState.status === 'submitting';
+
+  const handleSafeClose = () => {
+    if (isSubmitting) return;
+    onClose();
+  };
+
+  const handleConfirmSubmit = async () => {
+    const result = await executeSubmit({
+      clientRequestId: clientRequestIdRef.current,
+      sessionId,
+      caseVersionId,
+      missionId,
+      suspectId: selectedSuspectId,
+      conclusionId: selectedConclusionId,
+      evidenceIds: selectedEvidenceIds,
+      optionalNote,
+    });
+    if (result) {
+      setStep('confirmed');
+    }
+  };
 
   const toggleEvidence = (id: string) => {
     setSelectedEvidenceIds((prev) =>
@@ -45,10 +103,10 @@ export function SubmitInvestigationModal({
     );
   };
 
-  const selectedSuspect = PREVIEW_SUSPECT_OPTIONS.find(
+  const selectedSuspect = suspectOptions.find(
     (s) => s.id === selectedSuspectId,
   );
-  const selectedConclusion = PREVIEW_CONCLUSION_OPTIONS.find(
+  const selectedConclusion = conclusionOptions.find(
     (c) => c.id === selectedConclusionId,
   );
   const selectedEvidenceItems = unlockedEvidence.filter((item) =>
@@ -65,8 +123,8 @@ export function SubmitInvestigationModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Gửi kết quả điều tra (Preview)"
-      onClick={onClose}
+      aria-label="Gửi kết quả điều tra (Xem trước)"
+      onClick={handleSafeClose}
     >
       <div
         className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-hairline-strong bg-charcoal shadow-2xl"
@@ -76,18 +134,19 @@ export function SubmitInvestigationModal({
         <div className="flex items-center justify-between border-b border-hairline bg-obsidian/90 px-5 py-4">
           <div>
             <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#E08A8A] uppercase">
-              Structured Submission · Preview Only
+              Gửi kết quả có cấu trúc · Chỉ xem trước
             </p>
             <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
               {step === 'select' && 'Bước 1/2 — Chọn kết luận điều tra'}
               {step === 'review' && 'Bước 2/2 — Rà soát & xác nhận'}
-              {step === 'confirmed' && 'Đã ghi nhận bản xem trước (Preview)'}
+              {step === 'confirmed' && 'Đã ghi nhận bản xem trước'}
             </h2>
           </div>
           <button
             type="button"
-            onClick={onClose}
-            className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary hover:text-ink-primary"
+            disabled={isSubmitting}
+            onClick={handleSafeClose}
+            className="rounded border border-hairline-strong bg-charcoal p-1.5 text-ink-secondary hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             aria-label="Đóng khung gửi kết quả"
           >
             <X className="h-4 w-4" />
@@ -101,10 +160,10 @@ export function SubmitInvestigationModal({
               {/* 1. Suspect / Target selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  1. Chọn đối tượng nghi vấn (Dữ liệu mẫu Preview)
+                  1. Chọn đối tượng nghi vấn (Dữ liệu xem trước)
                 </p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
-                  {PREVIEW_SUSPECT_OPTIONS.map((suspect) => {
+                  {suspectOptions.map((suspect) => {
                     const isSelected = selectedSuspectId === suspect.id;
                     return (
                       <button
@@ -187,10 +246,10 @@ export function SubmitInvestigationModal({
               {/* 3. Structured relationship / conclusion selection */}
               <section>
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brass-soft uppercase">
-                  3. Chọn mối liên hệ / kết luận (Mẫu Preview)
+                  3. Chọn mối liên hệ / kết luận (Mẫu xem trước)
                 </p>
                 <div className="mt-2.5 space-y-2">
-                  {PREVIEW_CONCLUSION_OPTIONS.map((option) => {
+                  {conclusionOptions.map((option) => {
                     const isSelected = selectedConclusionId === option.id;
                     return (
                       <button
@@ -251,7 +310,7 @@ export function SubmitInvestigationModal({
             <div className="space-y-4">
               <div className="rounded-md border border-brass/40 bg-obsidian/90 p-4 text-xs text-ink-secondary">
                 Kiểm tra lại các lựa chọn trước khi xác nhận gửi trong chế độ{' '}
-                <strong className="text-ink-primary">Preview Only</strong>.
+                <strong className="text-ink-primary">Chỉ xem trước</strong>.
               </div>
 
               <dl className="space-y-4 rounded-md border border-hairline-strong bg-obsidian/80 p-5 text-xs">
@@ -300,6 +359,15 @@ export function SubmitInvestigationModal({
                   </div>
                 )}
               </dl>
+
+              {submitState.status === 'error' && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-[#C85454]/60 bg-[#A33B3B]/15 px-4 py-3 text-xs text-[#F2B8B5]"
+                >
+                  {submitState.error.userMessage}
+                </div>
+              )}
             </div>
           )}
 
@@ -312,7 +380,7 @@ export function SubmitInvestigationModal({
                 <Info className="mt-0.5 h-5 w-5 shrink-0 text-brass-soft" />
                 <div>
                   <p className="font-semibold text-ink-primary">
-                    Bản Preview — Không chấm đúng/sai & chưa gửi dữ liệu lên hệ thống thật
+                    Bản xem trước — Không chấm đúng/sai & chưa gửi dữ liệu lên hệ thống thật
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                     Luồng nộp kết quả này chỉ dùng để kiểm thử trải nghiệm chọn cấu trúc của Build
@@ -357,19 +425,27 @@ export function SubmitInvestigationModal({
             <>
               <button
                 type="button"
-                onClick={() => setStep('select')}
-                className="inline-flex items-center justify-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-4 py-2 text-xs font-medium text-ink-primary hover:border-brass/60"
+                disabled={isSubmitting}
+                onClick={() => {
+                  resetSubmit();
+                  clientRequestIdRef.current = `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+                  setStep('select');
+                }}
+                className="inline-flex items-center justify-center gap-1.5 rounded border border-hairline-strong bg-charcoal px-4 py-2 text-xs font-medium text-ink-primary hover:border-brass/60 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Chỉnh sửa lựa chọn
               </button>
               <button
                 type="button"
-                onClick={() => setStep('confirmed')}
-                className="inline-flex items-center justify-center gap-2 rounded border border-[#C85454] bg-[#A33B3B] px-5 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#B84A4A]"
+                disabled={isSubmitting}
+                onClick={handleConfirmSubmit}
+                className="inline-flex items-center justify-center gap-2 rounded border border-[#C85454] bg-[#A33B3B] px-5 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#B84A4A] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Send className="h-3.5 w-3.5" />
-                Xác nhận gửi kết quả (Preview)
+                {isSubmitting
+                  ? 'Đang gửi kết quả...'
+                  : 'Xác nhận gửi kết quả (Xem trước)'}
               </button>
             </>
           )}

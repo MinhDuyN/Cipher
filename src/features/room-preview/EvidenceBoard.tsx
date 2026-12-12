@@ -10,14 +10,16 @@ import {
   BoardEvidenceCard,
 } from '@/features/room-preview/BoardEvidenceCard';
 import type {
-  EvidenceConnection,
-  PreviewEvidenceItem,
-  RoomSettings,
-} from '@/types/roomPreview';
+  SessionBoardConnection,
+  SessionEvidenceState,
+  UnlockedPlayerEvidenceDTO,
+} from '@/types/domain';
+import type { RoomSettings } from '@/types/roomPreview';
 
 interface EvidenceBoardProps {
-  pinnedItems: PreviewEvidenceItem[];
-  connections: EvidenceConnection[];
+  pinnedItems: readonly UnlockedPlayerEvidenceDTO[];
+  evidenceStates: Readonly<Record<string, SessionEvidenceState>>;
+  connections: readonly SessionBoardConnection[];
   selectedEvidenceId: string | null;
   settings: RoomSettings;
   resetViewSignal: number;
@@ -35,6 +37,7 @@ const DRAG_THRESHOLD_PX = 4;
 
 export function EvidenceBoard({
   pinnedItems,
+  evidenceStates,
   connections,
   selectedEvidenceId,
   settings,
@@ -207,8 +210,8 @@ export function EvidenceBoard({
       return;
     }
 
-    const card = pinnedMap.get(cardId);
-    if (!card) return;
+    const cardState = evidenceStates[cardId];
+    if (!cardState) return;
 
     onSelectEvidence(cardId);
     dragStateRef.current = {
@@ -216,8 +219,8 @@ export function EvidenceBoard({
       cardId,
       startClientX: e.clientX,
       startClientY: e.clientY,
-      originX: card.boardPosition.x,
-      originY: card.boardPosition.y,
+      originX: cardState.boardPosition.x,
+      originY: cardState.boardPosition.y,
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -335,14 +338,16 @@ export function EvidenceBoard({
             aria-label="Đường liên kết chứng cứ"
           >
             {connections.map((conn) => {
-              const from = pinnedMap.get(conn.fromId);
-              const to = pinnedMap.get(conn.toId);
-              if (!from || !to) return null;
+              const fromCard = pinnedMap.get(conn.fromEvidenceId);
+              const toCard = pinnedMap.get(conn.toEvidenceId);
+              const fromState = evidenceStates[conn.fromEvidenceId];
+              const toState = evidenceStates[conn.toEvidenceId];
+              if (!fromCard || !toCard || !fromState || !toState) return null;
 
-              const x1 = from.boardPosition.x + BOARD_CARD_WIDTH / 2;
-              const y1 = from.boardPosition.y + 4;
-              const x2 = to.boardPosition.x + BOARD_CARD_WIDTH / 2;
-              const y2 = to.boardPosition.y + 4;
+              const x1 = fromState.boardPosition.x + BOARD_CARD_WIDTH / 2;
+              const y1 = fromState.boardPosition.y + 4;
+              const x2 = toState.boardPosition.x + BOARD_CARD_WIDTH / 2;
+              const y2 = toState.boardPosition.y + 4;
 
               const midX = (x1 + x2) / 2;
               const midY = (y1 + y2) / 2 + 38;
@@ -406,10 +411,14 @@ export function EvidenceBoard({
         )}
 
         {/* Pinned Evidence Cards */}
-        {pinnedItems.map((item) => (
-          <BoardEvidenceCard
-            key={item.id}
-            item={item}
+        {pinnedItems.map((item) => {
+          const sessionState = evidenceStates[item.id];
+          if (!sessionState) return null;
+          return (
+            <BoardEvidenceCard
+              key={item.id}
+              item={item}
+              sessionState={sessionState}
             isSelected={selectedEvidenceId === item.id}
             isLinkSource={linkSourceId === item.id}
             hasLinkSource={Boolean(linkSourceId)}
@@ -418,9 +427,10 @@ export function EvidenceBoard({
             onCardClick={handleCardClick}
             onOpenViewer={onOpenViewer}
             onStartQuickLink={completeOrStartLink}
-            onUnpin={onUnpinEvidence}
-          />
-        ))}
+              onUnpin={onUnpinEvidence}
+            />
+          );
+        })}
       </div>
 
       {/* Empty state */}

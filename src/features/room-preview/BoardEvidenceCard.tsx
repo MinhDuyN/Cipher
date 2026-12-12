@@ -11,10 +11,15 @@ import {
   Tag,
   UserRound,
 } from 'lucide-react';
-import type { EvidenceCategory, PreviewEvidenceItem } from '@/types/roomPreview';
+import type {
+  EvidenceCategory,
+  SessionEvidenceState,
+  UnlockedPlayerEvidenceDTO,
+} from '@/types/domain';
 
 interface BoardEvidenceCardProps {
-  item: PreviewEvidenceItem;
+  item: UnlockedPlayerEvidenceDTO;
+  sessionState: SessionEvidenceState;
   isSelected: boolean;
   isLinkSource: boolean;
   hasLinkSource: boolean;
@@ -41,6 +46,7 @@ export const BOARD_CARD_HEIGHT = 252;
 
 export function BoardEvidenceCard({
   item,
+  sessionState,
   isSelected,
   isLinkSource,
   hasLinkSource,
@@ -52,7 +58,8 @@ export function BoardEvidenceCard({
   onUnpin,
 }: BoardEvidenceCardProps) {
   const Icon = CATEGORY_ICON[item.category];
-  const rotation = showPinRotation ? item.boardPosition.rotation : 0;
+  const rotation = showPinRotation ? sessionState.boardPosition.rotation : 0;
+  const primaryAssetUrl = item.assetSignedUrls[0] ?? null;
 
   return (
     <div
@@ -67,7 +74,7 @@ export function BoardEvidenceCard({
       }}
       style={{
         width: `${BOARD_CARD_WIDTH}px`,
-        transform: `translate3d(${item.boardPosition.x}px, ${item.boardPosition.y}px, 0) rotate(${rotation}deg)`,
+        transform: `translate3d(${sessionState.boardPosition.x}px, ${sessionState.boardPosition.y}px, 0) rotate(${rotation}deg)`,
       }}
       className={[
         'group absolute top-0 left-0 select-none rounded-md border bg-[#171B23] shadow-[0_14px_34px_rgba(0,0,0,0.58)] transition-shadow',
@@ -106,27 +113,36 @@ export function BoardEvidenceCard({
                 Nguồn nối
               </span>
             )}
-            {item.status === 'NEW' && (
+            {sessionState.status === 'NEW' && (
               <span className="rounded bg-[#B84A4A] px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-white uppercase">
-                NEW
+                MỚI
               </span>
             )}
-            {item.status === 'PINNED' && (
+            {sessionState.status === 'PINNED' && (
               <span className="rounded border border-brass/50 bg-brass/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-brass-soft uppercase">
-                PINNED
+                ĐÃ GHIM
               </span>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-hairline-strong bg-obsidian/80 text-brass">
-            <Icon className="h-4 w-4" />
+        {primaryAssetUrl ? (
+          <img
+            src={primaryAssetUrl}
+            alt={item.title}
+            className="mt-1 h-12 w-full rounded-sm object-cover opacity-90"
+            draggable={false}
+          />
+        ) : (
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-hairline-strong bg-obsidian/80 text-brass">
+              <Icon className="h-4 w-4" />
+            </div>
+            <p className="line-clamp-2 font-mono text-[10px] leading-snug text-ink-secondary">
+              {item.documentTypeLabel}
+            </p>
           </div>
-          <p className="line-clamp-2 font-mono text-[10px] leading-snug text-ink-secondary">
-            {item.visualHint}
-          </p>
-        </div>
+        )}
       </div>
 
       {/* Card body */}

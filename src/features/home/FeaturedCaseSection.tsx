@@ -15,7 +15,7 @@ export function FeaturedCaseSection({ featuredCase }: FeaturedCaseSectionProps) 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="01"
-          eyebrow="Featured Case"
+          eyebrow="Hồ sơ nổi bật"
           title="Hồ sơ nổi bật hiện tại"
           description="Vụ án đầu tiên mở màn cho hệ thống điều tra Cipher — được thiết kế theo chuẩn tài liệu thực tế và bảo vệ nội dung chống spoiler."
         />

@@ -11,7 +11,7 @@ export function CaseBriefSection({ caseDetail }: CaseBriefSectionProps) {
     <section className="space-y-8">
       <SectionHeader
         index="01"
-        eyebrow="Public Dossier"
+        eyebrow="Hồ sơ công khai"
         title="Giới thiệu vụ án (Không tiết lộ nội dung ẩn)"
       />
 

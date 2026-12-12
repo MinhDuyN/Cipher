@@ -1,8 +1,8 @@
 import { CheckCircle2, Circle, Lock, ShieldCheck, Target, X } from 'lucide-react';
-import type { PreviewMission } from '@/types/roomPreview';
+import type { PlayerMissionDTO } from '@/types/domain';
 
 interface MissionPanelProps {
-  missions: PreviewMission[];
+  missions: readonly PlayerMissionDTO[];
   onClose: () => void;
 }
 
@@ -18,7 +18,7 @@ export function MissionPanel({ missions, onClose }: MissionPanelProps) {
       <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">
-            Mission Control · Preview
+            Điều phối nhiệm vụ · Xem trước
           </p>
           <h2 className="mt-0.5 font-serif text-lg font-semibold text-ink-primary">
             Tiến trình & Nhiệm vụ điều tra

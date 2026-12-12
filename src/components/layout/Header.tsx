@@ -28,7 +28,7 @@ export function Header() {
               CIPHER
             </span>
             <span className="hidden text-[10px] tracking-[0.14em] text-ink-muted uppercase sm:block">
-              Investigation Archive
+              Kho hồ sơ điều tra
             </span>
           </div>
         </Link>
@@ -65,7 +65,7 @@ export function Header() {
 
         <div className="hidden items-center gap-3 md:flex">
           <span className="rounded border border-hairline bg-charcoal px-2.5 py-1 font-mono text-[11px] tracking-wider text-ink-muted">
-            BUILD 01 · PREVIEW
+            BẢN XEM TRƯỚC
           </span>
           <Link
             to="/cases/case-001"

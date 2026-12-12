@@ -76,7 +76,7 @@ export function CaseCard({ caseItem }: CaseCardProps) {
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   Hồ sơ chưa mở công khai
                 </span>
-                <span className="font-mono uppercase">Sealed</span>
+                <span className="font-mono uppercase">ĐÃ NIÊM PHONG</span>
               </div>
             )}
           </div>
