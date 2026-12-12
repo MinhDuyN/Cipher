@@ -2,10 +2,11 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
 
-# Secrets
+# Secrets & Environment
 .env
 .env.*
 !.env.example
@@ -15,9 +16,10 @@ secrets/
 *.key
 *.pfx
 
-# Dependencies and build
+# Dependencies and build output
 node_modules/
 dist/
+dist-ssr/
 build/
 coverage/
 .next/
@@ -27,6 +29,7 @@ coverage/
 .cache/
 .tmp/
 temp/
+*.local
 
 # Logs
 *.log
@@ -40,17 +43,14 @@ logs/
 *.dump
 
 # Private owner-only materials — never commit
-/private/
-/owner-only/
-/case-authoring-private/
+private/
+owner-only/
+case-authoring-private/
 
-# Unreviewed generated assets
+# Unreviewed generated / source assets
 assets/**/generated/
 assets/**/rejected/
 *.psd
 *.blend
 *.kra
 *.xcf
-
-# Local environment
-.DS_Store

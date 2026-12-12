@@ -1,1 +1,1 @@
-asset_id,filename,category,case_id,status,dimensions,format,source_path,approved_by,notes
+asset_id,filename,category,case_id,case_version,visibility,storage_class,evidence_id,unlock_rule_id,status,dimensions,format,source_path,approved_by,notes

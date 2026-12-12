@@ -1,6 +1,6 @@
 # Platform Design — Multi-Case
 
-Status: DRAFT
+Status: DRAFT (Reconciled with DEC-001 through DEC-003)
 
 ## Product shape
 Cipher is a platform/catalogue; CASE_001 is one case inside it. Target approximately 5–10 cases.
@@ -16,7 +16,7 @@ Cipher is a platform/catalogue; CASE_001 is one case inside it. Target approxima
 
 ## Content separation
 - Public catalogue data can be delivered to the browser.
-- Player-facing evidence is delivered only when unlocked for that session/player.
+- Player-facing evidence is delivered only when unlocked for that session/player; mission-gated media uses private object storage and short-lived signed URLs (`DEC-003`).
 - Owner-only master script, answer key and hidden solution are never part of public assets or normal player API payloads.
 - Mission pass and final accusation must be validated by trusted server-side logic.
 
@@ -24,6 +24,6 @@ Cipher is a platform/catalogue; CASE_001 is one case inside it. Target approxima
 Do not hardcode CASE_001 as the only case in the application. Use stable case identifiers and versioned case content. A single reusable game engine renders different case data.
 
 ## Multiplayer sequencing
-- MVP should begin with Solo and Guest/Account persistence as approved by product scope.
-- Local Group can be evaluated as a same-device/shared-session mode.
-- Online Co-op requires room membership, synchronization, reconnect behavior and anti-cheat/server validation. Design the data model to allow it, but do not build realtime infrastructure until its MVP priority is approved.
+- MVP supports Solo play for both Guest and Account users (`DEC-001`).
+- Local Group and Online Co-op are explicitly deferred and are not part of MVP acceptance.
+- Preserve only justified data-model extension points (e.g., `session_participants`); do not build multiplayer, realtime infrastructure, or room synchronization until explicitly approved.

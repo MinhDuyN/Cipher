@@ -1,38 +1,107 @@
-# Cipher — Project Foundation v1.1
+# Cipher — Community Detective Investigation Platform
 
-Cipher là nền tảng web game trinh thám hướng tới cộng đồng, dự kiến phát hành khoảng 5–10 game/case. CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA là case đầu tiên.
+Cipher là nền tảng web game trinh thám điều tra hồ sơ hướng tới cộng đồng, dự kiến phát hành khoảng 5–10 vụ án độc lập vận hành trên cùng một hệ thống. **CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA (THE UNLOCKED DOOR)** (`v2.2 — Final Production Lock`) là vụ án đầu tiên.
 
-## Mục tiêu kỹ thuật
-- Ưu tiên công nghệ hiện đại, phù hợp AI-assisted / vibe coding.
-- Chi phí vận hành ban đầu mục tiêu: 0 USD/tháng, trong giới hạn free tier.
-- Có đường nâng cấp trả phí sau này mà không phải viết lại toàn bộ codebase.
-- Một website, một game engine dùng chung, nhiều case độc lập.
-- Không microservices ở giai đoạn đầu; ưu tiên modular monolith / managed backend.
+---
 
-## Đề xuất stack (chưa phải quyết định triển khai cuối cùng)
-- Frontend: React + TypeScript + Vite.
-- UI: Tailwind CSS; shadcn/ui chỉ dùng khi component thực sự cần.
-- Backend platform: Supabase (PostgreSQL, Auth, Realtime, Edge Functions).
-- Hosting frontend: Cloudflare Pages.
-- Media: dùng static assets ban đầu; đánh giá Cloudflare R2 khi dung lượng/băng thông cần thiết.
-- Source control: Git + GitHub.
-- Package manager: pnpm.
-- Validation/shared contracts: Zod + TypeScript types.
+## 1. Tech Stack hiện tại (Official Frontend Base)
 
-Chi tiết, giới hạn free tier và trade-offs: `docs/architecture/RECOMMENDED_STACK.md`.
+- **Framework:** React 19 + TypeScript 5.9 + Vite 6
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Routing & Icons:** `react-router-dom` v7, `lucide-react`
+- **Package Manager:** `pnpm`
+- **Source Control:** Git + GitHub (`https://github.com/MinhDuyN/Cipher.git`)
 
-## Trạng thái
-- Phase 0 — Foundation.
-- Chưa có source code.
-- Chưa tạo GitHub repository.
-- Chưa bật dịch vụ cloud hoặc thêm thẻ thanh toán.
-- Chưa được phép tự động coding/deploy.
-- CASE_001 canon: Version 2.2 — Final Production Lock.
+---
 
-## Quy tắc
-1. Không sửa canon CASE_001 v2.2 nếu không có yêu cầu rõ ràng.
-2. Owner Master Script, đáp án và spoiler không được gửi xuống frontend.
-3. Không chọn thêm dịch vụ trả phí hoặc bật billing nếu chưa được Product Owner duyệt.
-4. Không tự cài package, tạo cloud resource, deploy, commit hoặc push nếu chưa được giao.
-5. Không tự mở rộng task.
-6. Mọi thay đổi phải có tiêu chí nghiệm thu và báo cáo.
+## 2. Tính năng đã triển khai (Build 01 + Build 02.1)
+
+- **Homepage (`/`):** Hero section, Featured Case (`CASE_001` trạng thái `PREVIEW`), xem trước danh mục vụ án, quy trình điều tra 4 bước (`#how-to-play`), Header/Footer responsive.
+- **Case Catalogue (`/cases`):** Danh sách hồ sơ dạng card với bộ lọc theo trạng thái (`Tất cả hồ sơ`, `Preview`, `Coming Soon`) sử dụng mock data tách biệt qua `src/services/caseRepository.ts`.
+- **Case Detail (`/cases/:slug`):** Trang giới thiệu công khai không spoiler cho `CASE_001`, cấu trúc điều tra (`6 nhân vật · 4 nhiệm vụ · 13 chứng cứ EV001–EV013`), 6 khung hồ sơ nhân vật công khai đang hoàn thiện, bảng `Start Investigation` kèm thông báo gameplay đang phát triển.
+- **Evidence Board Studio Preview (`/room-preview`):**
+  - Không gian điều tra độc lập toàn màn hình (ẩn Header/Footer website chính).
+  - Investigation Command Bar làm nổi bật chặng & nhiệm vụ hiện tại.
+  - Evidence Board tương tác: kéo thả thẻ chứng cứ, pan bảng, zoom bảng độc lập (wheel / `Ctrl + Wheel` không phóng to trang web), tạo liên kết bằng `Shift + Click`, chỉnh sửa/xóa nhãn liên kết, menu chuột phải đặt lại góc nhìn.
+  - Mission Panel (chỉ hiển thị chặng đã hoàn thành & chặng hiện tại; chặng khóa không tiết lộ tiêu đề/mục tiêu).
+  - Evidence Library dạng danh mục đóng/mở (7 nhóm, trạng thái `NEW` / `VIEWED` / `PINNED` / `LOCKED`).
+  - Document Viewer hỗ trợ zoom, xem trạng thái và ghim/gỡ ghim.
+  - Bảng **Thao tác cơ bản**, hướng dẫn toàn màn hình `F11` (có thể đóng và mở lại trong Cài đặt), và luồng **Gửi kết quả điều tra** dạng chọn cấu trúc 2 bước (Preview Only).
+- **Fallback 404 (`*`):** Trang điều hướng an toàn khi truy cập đường dẫn không hợp lệ.
+
+---
+
+## 3. Cấu trúc chính
+
+```text
+├── src/                  # Mã nguồn ứng dụng React + TypeScript
+│   ├── components/       # Layout & UI tái sử dụng
+│   ├── data/             # Mock data tách biệt (công khai & Preview Only)
+│   ├── features/         # Các module theo tính năng (home, catalogue, case-detail, room-preview)
+│   ├── layouts/          # SiteLayout cho các trang công khai
+│   ├── pages/            # HomePage, CataloguePage, CaseDetailPage, RoomPreviewPage, NotFoundPage
+│   ├── routes/           # AppRouter
+│   ├── services/         # Data access boundary (caseRepository)
+│   └── types/            # TypeScript types
+├── docs/                 # Tài liệu sản phẩm, kiến trúc, thiết kế và vận hành
+├── assets/               # Cấu trúc làm việc cho assets theo từng vụ án
+├── content/              # Khu vực chuẩn bị nội dung player-facing (tách biệt Owner-only)
+├── supabase/             # Khu vực chuẩn bị migrations & Edge Functions (chưa kết nối cloud)
+└── ASSET_MANIFEST.csv    # Bảng theo dõi nội bộ trạng thái & quyền truy cập assets
+```
+
+---
+
+## 4. Cài đặt & Chạy Local
+
+### Yêu cầu môi trường
+- Node.js `>= 20` (đã kiểm thử trên Node `v24.15.0`)
+- `pnpm` (đã kiểm thử trên pnpm `v11.5.0`)
+
+### Lệnh phát triển
+```bash
+# Cài đặt dependencies
+pnpm install
+
+# Chạy local development server (mặc định http://localhost:5173)
+pnpm run dev
+
+# Kiểm tra TypeScript (strict mode)
+pnpm run typecheck
+
+# Build production
+pnpm run build
+
+# Xem trước bản build production
+pnpm run preview
+```
+
+---
+
+## 5. Trạng thái hiện tại & Các phần CHƯA triển khai
+
+- **Trạng thái:** Đã thiết lập **Official Application Base** (Build 01 + Build 02.1) trên local và đồng bộ với tài liệu nền tảng.
+- **CHƯA triển khai:**
+  - Backend / Supabase project, PostgreSQL migrations, RLS policies và Edge Functions.
+  - Authentication (Guest session phía máy chủ & Account login/registration).
+  - Gameplay chính thức, kiểm định đáp án phía máy chủ và mở khóa chặng thực tế.
+  - Lưu trữ tiến trình bền vững (database persistence) và hệ thống phân phối ảnh chứng cứ riêng tư (Signed URL).
+  - Admin CMS, thanh toán/billing, chế độ Local Group và Online Co-op.
+
+---
+
+## 6. Định hướng kiến trúc dự kiến
+
+- **Frontend Hosting:** Cloudflare Pages (static hosting cho ứng dụng và public assets).
+- **Backend Platform (dự kiến):** Supabase (PostgreSQL, Auth, Private Storage, Edge Functions; Realtime chỉ xem xét khi Online Co-op vào phạm vi).
+- **Bảo mật nội dung (`DEC-003`):** Public catalogue/UI assets phục vụ qua static hosting; mission-gated evidence lưu trong private object storage và chỉ cấp short-lived signed URL sau khi máy chủ xác thực quyền truy cập theo phiên.
+- **Mục tiêu chi phí ban đầu:** 0 USD/tháng trong giới hạn free tier. Chi tiết tại `docs/architecture/RECOMMENDED_STACK.md` và `docs/PROJECT_STATUS.md`.
+
+---
+
+## 7. Quy tắc vận hành bắt buộc
+
+1. Không sửa canon `CASE_001 v2.2 Final Production Lock` khi chưa có yêu cầu rõ ràng của Product Owner.
+2. Tuyệt đối không đưa Owner Master Script, đáp án, hung thủ, động cơ ẩn hoặc chứng cứ bị khóa vào frontend bundle, static assets hoặc public files.
+3. Không tạo cloud resource, bật billing hoặc thêm dịch vụ trả phí khi chưa được Product Owner duyệt.
+4. Không tự mở rộng phạm vi task hoặc refactor ngoài yêu cầu.

@@ -1,6 +1,6 @@
 # Recommended Stack — Cipher
 
-Status: PROPOSED — requires Product Owner approval before implementation.
+Status: Frontend base (`React + TypeScript + Vite + Tailwind + pnpm`) is implemented locally. Backend, hosting, storage provider, and cloud provisioning remain PROPOSED — requires Product Owner approval before provisioning.
 
 ## Recommendation
 
@@ -8,14 +8,14 @@ Status: PROPOSED — requires Product Owner approval before implementation.
 |---|---|---|
 | Frontend | React + TypeScript + Vite | Large ecosystem, easy AI-assisted coding, fast local development, simple static deployment |
 | Styling | Tailwind CSS | Fast iteration and consistent responsive UI |
-| UI components | shadcn/ui selectively | Components are copied into the codebase; avoid adopting a large component runtime unnecessarily |
-| Backend platform | Supabase | Managed PostgreSQL, Auth, Realtime and Edge Functions in one platform |
-| Database | PostgreSQL via Supabase | Relational model fits cases, evidence, missions, accounts, rooms and progress |
+| UI components | Custom lightweight components / shadcn/ui selectively | Keep bundle lean; avoid adopting a heavy component runtime unnecessarily |
+| Backend platform | Supabase | Managed PostgreSQL, Auth, Private Storage, Realtime and Edge Functions in one platform |
+| Database | PostgreSQL via Supabase | Relational model fits cases, evidence, missions, accounts, sessions and progress |
 | Frontend hosting | Cloudflare Pages | Static hosting and CI/CD with a useful free tier |
-| Media | Static optimized files first; Cloudflare R2 later if needed | Avoid introducing storage complexity before there is a real need |
-| Contracts | TypeScript + Zod | Shared validation at UI/API boundaries |
+| Media | Public catalogue/UI assets: static hosting. Mission-gated evidence: private object storage with server-authorized short-lived signed URLs (`DEC-003`). | Enforces spoiler protection from the first implementation; do not trade security for simpler static hosting |
+| Contracts | TypeScript + Zod | Shared validation at UI/API boundaries (verify Deno/Vite compatibility before Edge Functions) |
 | Source control | Git + GitHub | Standard workflow and easy integration with Antigravity |
-| Package manager | pnpm | Efficient workspace/package management |
+| Package manager | pnpm | Efficient dependency management |
 
 ## Why not start with a separate custom backend server?
 For a personal/community project with a strict $0 starting budget, a separately hosted Node/.NET API introduces another deployment, monitoring and hosting concern. Supabase can provide the first backend platform while PostgreSQL remains a standard relational database.
@@ -45,11 +45,12 @@ Official references:
 1. Target $0/month at first; never assume a free tier is unlimited.
 2. Do not attach a payment card or enable paid billing without explicit approval.
 3. Set usage alerts/budgets where available before enabling any usage-based service.
-4. Keep media optimized (WebP/AVIF, responsive sizes, lazy loading); avoid video/audio streaming in MVP unless essential.
+4. Keep public media optimized (WebP/AVIF, responsive sizes, lazy loading); store mission-gated evidence only in private object storage. Avoid video/audio streaming in MVP unless essential.
 5. Avoid storing large image files in PostgreSQL.
-6. Use static hosting/CDN for approved images initially. Move to R2 only when repo size, deployment size or asset delivery justifies it.
+6. Use static hosting/CDN only for approved public catalogue and UI assets. Mission-gated evidence must use private object storage from the first implementation (`DEC-003`).
 7. Do not use paid email/SMS, paid analytics, paid AI APIs or paid realtime services in MVP.
 8. Keep local development possible with documented environment variables and seed data.
+9. Never place mission-gated evidence in a public static directory, public bucket, public CDN path, or frontend build output.
 
 ## Scale and migration strategy
 - Use one shared game engine and data-driven case definitions; do not create a separate app/database per case.
@@ -57,7 +58,7 @@ Official references:
 - Keep player-safe case content separate from owner-only authoring/answer content.
 - Put progression validation and answer checking on the trusted server side.
 - Use PostgreSQL migrations as the source of truth for schema.
-- Keep application code behind service/repository modules and provider adapters for auth, storage and realtime.
+- Keep application code behind service/repository modules (`src/services/`) and provider adapters for auth, storage and realtime.
 - Use a simple modular monolith. Split services only when measurable load/team/operational needs justify it.
 - Add a billing/entitlement module later (plans, access grants, purchases/subscriptions) without tying payment provider code to core mission/evidence logic.
 - Payment provider, tax/legal requirements and paid plan rules are future decisions; do not implement now.
