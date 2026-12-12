@@ -1,0 +1,56 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+secrets/
+*.pem
+*.key
+*.pfx
+
+# Dependencies and build
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.wrangler/
+.turbo/
+.cache/
+.tmp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Local database / backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+
+# Private owner-only materials — never commit
+/private/
+/owner-only/
+/case-authoring-private/
+
+# Unreviewed generated assets
+assets/**/generated/
+assets/**/rejected/
+*.psd
+*.blend
+*.kra
+*.xcf
+
+# Local environment
+.DS_Store
