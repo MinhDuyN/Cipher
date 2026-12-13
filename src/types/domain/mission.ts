@@ -1,10 +1,11 @@
 /**
- * Mission Domain Contracts (Task A1).
+ * Mission Player-Safe Domain Contracts (Task A1 / Isolated in A6.1 Remediation).
  *
- * Separates:
- * 1. MissionDefinition (authoring content per CaseVersion)
- * 2. OwnerMissionAnswerKey (OWNER_ONLY validation truth; never sent to Player)
- * 3. PlayerMissionDTO (discriminated union; locked chapters carry zero spoiler fields)
+ * Contains Player-safe mission DTOs only:
+ * - PlayerMissionDTO (discriminated union; locked chapters carry zero spoiler fields)
+ *
+ * OWNER_ONLY authoring contracts (MissionDefinition, OwnerMissionAnswerKey) live
+ * exclusively in '@/types/domain/ownerContracts' and '@/types/domain/owner'.
  */
 
 export interface MissionChecklistItem {
@@ -14,37 +15,6 @@ export interface MissionChecklistItem {
 }
 
 export type MissionSubmissionMode = 'structured_choice' | 'evidence_selection' | 'final_accusation';
-
-/**
- * OWNER_ONLY (Draft/Review) / MISSION_GATED (Published, server-gated):
- * CaseVersion mission definition without answer keys or player progress.
- */
-export interface MissionDefinition {
-  id: string;
-  caseVersionId: string;
-  stageNumber: number;
-  stageLabel: string;
-  title: string;
-  objective: string;
-  checklistTemplates: Array<{ id: string; label: string }>;
-  submissionMode: MissionSubmissionMode;
-  unlockRuleId: string | null;
-}
-
-/**
- * OWNER_ONLY: Server-side answer key for evaluating a player's mission submission.
- * Must NEVER be included in frontend bundles or Player API responses.
- *
- * TODO(B): Refine exact scoring / partial-match fields once CASE_001 validation spec is formalized.
- */
-export interface OwnerMissionAnswerKey {
-  missionId: string;
-  caseVersionId: string;
-  expectedSuspectIds: string[];
-  expectedEvidenceCodes: string[];
-  expectedConclusionId: string | null;
-  ownerSolutionNotes: string;
-}
 
 /**
  * USER_PRIVATE: Player-safe discriminated union mirroring server-authorized mission payloads.

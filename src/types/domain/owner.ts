@@ -6,24 +6,23 @@
  * - Reserved exclusively for future Owner-only Admin CMS (Phase A3+) and trusted server code (Phase B).
  */
 
-export { DATA_CLASSIFICATION_MATRIX } from '@/types/domain/classification';
+export { DATA_CLASSIFICATION_MATRIX } from '@/types/domain/ownerContracts';
 
-export type { CaseRecord, CaseVersionSummary } from '@/types/domain/case';
 export type {
+  AssetRecord,
+  CaseRecord,
+  CaseVersionSummary,
   CharacterAuthoringRecord,
-  OwnerCharacterProfile,
-} from '@/types/domain/character';
-export type { EvidenceDefinition } from '@/types/domain/evidence';
-export type {
+  EvidenceDefinition,
   MissionDefinition,
+  OwnerCharacterProfile,
   OwnerMissionAnswerKey,
-} from '@/types/domain/mission';
+} from '@/types/domain/ownerContracts';
 export type {
   UnlockCondition,
   UnlockRuleDefinition,
   UnlockTargetType,
 } from '@/types/domain/unlockRule';
-export type { AssetRecord } from '@/types/domain/asset';
 export type { OwnerMasterScript } from '@/types/domain/ownerScript';
 
 export {

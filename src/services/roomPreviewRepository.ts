@@ -55,8 +55,10 @@ export interface PreviewSubmissionResult {
 }
 
 /**
- * Room Preview Repository boundary (Task A3).
- * Decouples RoomPreviewPage and its child panels/modals from direct mock imports.
+ * @deprecated Superseded by `playerSessionRepository` (`src/services/playerSessionRepository.ts`)
+ * in Task A4 (Player Integration). Retained strictly for historical reference in accordance
+ * with non-deletion rules (`AGENTS.md`); excluded from `PLAYER_ALLOWED_MODULES` so Player
+ * application code cannot import this legacy pre-A4 boundary.
  */
 export interface RoomPreviewRepository {
   loadPreviewRoom(options?: RequestOptions): Promise<RoomPreviewData>;
@@ -66,16 +68,29 @@ export interface RoomPreviewRepository {
   ): Promise<PreviewSubmissionResult>;
 }
 
+/**
+ * @deprecated Use `mockPlayerSessionRepository` from `src/services/playerSessionRepository.ts`.
+ */
 export const mockRoomPreviewRepository: RoomPreviewRepository = {
   async loadPreviewRoom(options) {
     assertNotAborted(options?.signal);
     return {
       caseHeader: { ...PREVIEW_CASE_HEADER },
-      initialEvidence: INITIAL_PREVIEW_EVIDENCE.map((item) => ({
-        ...item,
-        previewContent: [...item.previewContent],
-        boardPosition: { ...item.boardPosition },
-      })),
+      initialEvidence: INITIAL_PREVIEW_EVIDENCE.map((item) =>
+        item.status === 'LOCKED'
+          ? {
+              ...item,
+              title: 'Chứng cứ chưa mở khóa',
+              summary: 'Chứng cứ chưa được mở khóa ở chặng hiện tại.',
+              previewContent: [],
+              boardPosition: { ...item.boardPosition },
+            }
+          : {
+              ...item,
+              previewContent: [...item.previewContent],
+              boardPosition: { ...item.boardPosition },
+            },
+      ),
       initialConnections: INITIAL_PREVIEW_CONNECTIONS.map((conn) => ({
         ...conn,
       })),

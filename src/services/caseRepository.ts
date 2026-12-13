@@ -59,9 +59,13 @@ export const mockCaseRepository: CaseRepository = {
 
   async getCaseBySlug(slug, options) {
     assertNotAborted(options?.signal);
+    if (typeof slug !== 'string' || slug.trim().length === 0) {
+      return null;
+    }
+    const normalizedSlug = slug.trim().toLowerCase();
     const found =
       MOCK_CASE_DETAILS.find(
-        (item) => item.slug.toLowerCase() === slug.toLowerCase(),
+        (item) => item.slug.toLowerCase() === normalizedSlug,
       ) ?? null;
     if (!found) return null;
     return {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BasicOperationsPanel } from '@/features/room-preview/BasicOperationsPanel';
 import { CommandBar } from '@/features/room-preview/CommandBar';
 import { ConnectionEditorModal } from '@/features/room-preview/ConnectionEditorModal';
@@ -104,11 +104,22 @@ function RoomPreviewWorkspace({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [resetViewSignal, setResetViewSignal] = useState(0);
   const [showFullscreenGuide, setShowFullscreenGuide] = useState<boolean>(true);
+  const [boardSyncWarning, setBoardSyncWarning] = useState<string | null>(null);
   const [settings, setSettings] = useState<RoomSettings>({
     showGrid: true,
     showConnections: true,
     showPinRotation: true,
   });
+
+  const isMountedRef = useRef(true);
+  const boardOpSeqRef = useRef(0);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     setBoardState(initialBundle.boardState);
@@ -117,12 +128,39 @@ function RoomPreviewWorkspace({
     );
   }, [initialBundle]);
 
+  useEffect(() => {
+    if (!boardSyncWarning) return;
+    const timer = window.setTimeout(() => {
+      if (isMountedRef.current) {
+        setBoardSyncWarning(null);
+      }
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [boardSyncWarning]);
+
   const commitBoardState = (
     updater: (prev: SessionBoardState) => SessionBoardState,
   ) => {
     setBoardState((prev) => {
       const next = updater(prev);
-      void playerSessionRepository.updateSessionBoardState(session.id, next);
+      if (next === prev) {
+        return prev;
+      }
+      const opSeq = ++boardOpSeqRef.current;
+      void playerSessionRepository
+        .updateSessionBoardState(session.id, next)
+        .then(() => {
+          if (isMountedRef.current && opSeq === boardOpSeqRef.current) {
+            setBoardSyncWarning(null);
+          }
+        })
+        .catch(() => {
+          if (isMountedRef.current && opSeq === boardOpSeqRef.current) {
+            setBoardSyncWarning(
+              'Không thể đồng bộ thay đổi bảng chứng cứ trong phiên hiện tại.',
+            );
+          }
+        });
       return next;
     });
   };
@@ -311,12 +349,25 @@ function RoomPreviewWorkspace({
   };
 
   const handleResetBoard = () => {
+    const opSeq = ++boardOpSeqRef.current;
     void playerSessionRepository
       .resetPreviewSessionBoard(session.id)
       .then((freshState) => {
+        if (!isMountedRef.current || opSeq !== boardOpSeqRef.current) {
+          return;
+        }
+        setBoardSyncWarning(null);
         setBoardState(freshState);
         setSelectedEvidenceId(unlockedEvidence[0]?.id ?? null);
         setResetViewSignal((prev) => prev + 1);
+      })
+      .catch(() => {
+        if (!isMountedRef.current || opSeq !== boardOpSeqRef.current) {
+          return;
+        }
+        setBoardSyncWarning(
+          'Không thể đặt lại bảng chứng cứ lúc này. Vui lòng thử lại.',
+        );
       });
   };
 
@@ -343,6 +394,14 @@ function RoomPreviewWorkspace({
       />
 
       <main className="relative flex flex-1 overflow-hidden">
+        {boardSyncWarning && (
+          <div
+            role="alert"
+            className="pointer-events-none absolute top-14 left-1/2 z-40 max-w-md -translate-x-1/2 rounded border border-[#C85454]/70 bg-charcoal/95 px-4 py-2 text-center text-xs text-[#F4B4B4] shadow-xl backdrop-blur-md"
+          >
+            {boardSyncWarning}
+          </div>
+        )}
         <EvidenceBoard
           pinnedItems={pinnedItems}
           evidenceStates={boardState.evidenceStates}

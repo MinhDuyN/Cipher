@@ -1,11 +1,11 @@
-import type { AssetRecord } from '@/types/domain/asset';
 import type { PublicCaseDetail } from '@/types/domain/case';
-import type { OwnerCharacterProfile } from '@/types/domain/character';
-import type { EvidenceDefinition } from '@/types/domain/evidence';
 import type {
+  AssetRecord,
+  EvidenceDefinition,
   MissionDefinition,
+  OwnerCharacterProfile,
   OwnerMissionAnswerKey,
-} from '@/types/domain/mission';
+} from '@/types/domain/ownerContracts';
 import type { OwnerMasterScript } from '@/types/domain/ownerScript';
 import type { UnlockRuleDefinition } from '@/types/domain/unlockRule';
 

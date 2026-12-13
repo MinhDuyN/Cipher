@@ -1,12 +1,12 @@
 import type { PublicCharacterProfile } from '@/types/domain/character';
 
 /**
- * Case & CaseVersion Domain Contracts (Task A1).
+ * Case & CaseVersion Player-Safe Domain Contracts (Task A1 / Isolated in A6.1 Remediation).
  *
  * Separation rules:
  * - PublicCaseSummary / PublicCaseDetail: PUBLIC (Player-safe, non-spoiler).
- * - CaseRecord / CaseVersionSummary: OWNER_ONLY / SYSTEM_PRIVATE authoring metadata.
- * - Published CaseVersions are immutable; detailed transition rules belong to Task A2.
+ * - Owner-only authoring contracts (CaseRecord, CaseVersionSummary) live exclusively
+ *   in '@/types/domain/ownerContracts' and are re-exported via '@/types/domain/owner'.
  */
 
 /** Public catalogue visibility shown on the Player Website. */
@@ -70,40 +70,4 @@ export interface PublicCaseDetail extends PublicCaseSummary {
     accountNote: string;
   };
   canonNotice?: string;
-}
-
-/**
- * OWNER_ONLY / SYSTEM_PRIVATE: Top-level Case container for CMS & persistence.
- * Never returned directly to Player APIs.
- */
-export interface CaseRecord {
-  id: string;
-  slug: string;
-  code: string;
-  catalogueStatus: CaseCatalogueStatus;
-  featured: boolean;
-  activePublishedVersionId: string | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
- * OWNER_ONLY / SYSTEM_PRIVATE: Versioned snapshot metadata of a Case.
- * Published versions are immutable. Full lifecycle states, Clone-to-Draft,
- * snapshot envelope, and pre-publish validation contracts live in:
- * - '@/types/domain/versioning'
- * - '@/types/domain/snapshot'
- * - '@/types/domain/publicationValidation'
- */
-export interface CaseVersionSummary {
-  id: string;
-  caseId: string;
-  versionLabel: string;
-  publicationStatus: PublicationStatus;
-  isImmutable: boolean;
-  sourceVersionId?: string | null;
-  snapshotId?: string | null;
-  publishedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
 }

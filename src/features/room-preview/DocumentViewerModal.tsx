@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { UnlockedPlayerEvidenceDTO } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface DocumentViewerModalProps {
   item: UnlockedPlayerEvidenceDTO;
@@ -25,7 +26,10 @@ export function DocumentViewerModal({
   onClose,
 }: DocumentViewerModalProps) {
   const [docZoom, setDocZoom] = useState(1);
-  const primaryAssetUrl = item.assetSignedUrls[0] ?? null;
+  const primaryAsset = item.assets[0] ?? null;
+  const primaryAssetUrl = primaryAsset
+    ? getValidatedAssetDeliveryUrl(primaryAsset)
+    : null;
   const paragraphs = item.contentMarkdown
     .split(/\n{2,}/)
     .map((block) => block.trim())

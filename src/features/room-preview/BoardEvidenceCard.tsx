@@ -16,6 +16,7 @@ import type {
   SessionEvidenceState,
   UnlockedPlayerEvidenceDTO,
 } from '@/types/domain';
+import { getValidatedAssetDeliveryUrl } from '@/validation/playerAssetValidator';
 
 interface BoardEvidenceCardProps {
   item: UnlockedPlayerEvidenceDTO;
@@ -59,7 +60,10 @@ export function BoardEvidenceCard({
 }: BoardEvidenceCardProps) {
   const Icon = CATEGORY_ICON[item.category];
   const rotation = showPinRotation ? sessionState.boardPosition.rotation : 0;
-  const primaryAssetUrl = item.assetSignedUrls[0] ?? null;
+  const primaryAsset = item.assets[0] ?? null;
+  const primaryAssetUrl = primaryAsset
+    ? getValidatedAssetDeliveryUrl(primaryAsset)
+    : null;
 
   return (
     <div

@@ -41,7 +41,13 @@ export type {
   PlayerMissionDTO,
 } from '@/types/domain/mission';
 
-export type { AssetCategory, PlayerAssetRef } from '@/types/domain/asset';
+export type {
+  AssetCategory,
+  PlayerAssetDeliveryType,
+  PlayerAssetRef,
+  PrivatePlayerAssetRef,
+  PublicPlayerAssetRef,
+} from '@/types/domain/asset';
 
 export type {
   AccountSoloPlaySession,

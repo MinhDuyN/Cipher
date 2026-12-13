@@ -1,8 +1,9 @@
 /**
- * Character Domain Contracts (Task A1).
+ * Character Player-Safe Domain Contracts (Task A1 / Isolated in A6.1 Remediation).
  *
- * Strictly separates PUBLIC character teasers from OWNER_ONLY character truth.
- * Never merge OwnerCharacterProfile fields into PublicCharacterProfile.
+ * Contains PUBLIC character profiles only.
+ * OWNER_ONLY character truth (OwnerCharacterProfile, CharacterAuthoringRecord)
+ * lives exclusively in '@/types/domain/ownerContracts' and '@/types/domain/owner'.
  */
 
 /**
@@ -19,27 +20,4 @@ export interface PublicCharacterProfile {
   assetNote: string;
   portraitAssetId?: string | null;
   isCanonPendingSync: boolean;
-}
-
-/**
- * OWNER_ONLY: Confidential character truth used for authoring and server-side validation.
- * Must NEVER be bundled into frontend assets or returned by Player APIs.
- */
-export interface OwnerCharacterProfile {
-  characterId: string;
-  caseVersionId: string;
-  isCulprit: boolean;
-  hiddenMotive: string;
-  alibiTruth: string;
-  secretRelationships: string;
-  ownerNotes: string;
-}
-
-/**
- * OWNER_ONLY: Composite authoring record for Admin CMS forms only.
- * Public and Owner sub-objects remain structurally distinct to prevent accidental leakage.
- */
-export interface CharacterAuthoringRecord {
-  publicProfile: PublicCharacterProfile;
-  ownerProfile: OwnerCharacterProfile;
 }
