@@ -1,6 +1,6 @@
 # Cipher — Community Detective Investigation Platform
 
-Cipher là nền tảng web game trinh thám điều tra hồ sơ hướng tới cộng đồng, dự kiến phát hành khoảng 5–10 vụ án độc lập vận hành trên cùng một hệ thống. **CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA (THE UNLOCKED DOOR)** (`v2.2 — Final Production Lock`) là vụ án đầu tiên.
+Cipher hiện là frontend web game trinh thám single-player, dùng chung một gameplay engine cho nhiều hồ sơ độc lập. **Hồ sơ P.1204** là nội dung đầu tiên; `CASE_001` chỉ là mã nội bộ tương thích.
 
 ---
 
@@ -16,7 +16,7 @@ Cipher là nền tảng web game trinh thám điều tra hồ sơ hướng tới
 
 ## 2. Tính năng đã triển khai (Build 01 + Build 02.1)
 
-- **Homepage (`/`):** Hero section, Featured Case (`CASE_001` trạng thái `PREVIEW`), xem trước danh mục vụ án, quy trình điều tra 4 bước (`#how-to-play`), Header/Footer responsive.
+- **Homepage (`/`):** Hero section, danh mục hồ sơ và quy trình điều tra 4 bước (`#how-to-play`), Header/Footer responsive.
 - **Case Catalogue (`/cases`):** Danh sách hồ sơ dạng card với bộ lọc theo trạng thái (`Tất cả hồ sơ`, `Preview`, `Coming Soon`) sử dụng mock data tách biệt qua `src/services/caseRepository.ts`.
 - **Case Detail (`/cases/:slug`):** Trang giới thiệu công khai không spoiler cho `CASE_001`, cấu trúc điều tra (`6 nhân vật · 4 nhiệm vụ · 13 chứng cứ EV001–EV013`), 6 khung hồ sơ nhân vật công khai đang hoàn thiện, bảng `Start Investigation` kèm thông báo gameplay đang phát triển.
 - **Evidence Board Studio Preview (`/room-preview`):**
@@ -46,7 +46,6 @@ Cipher là nền tảng web game trinh thám điều tra hồ sơ hướng tới
 ├── docs/                 # Tài liệu sản phẩm, kiến trúc, thiết kế và vận hành
 ├── assets/               # Cấu trúc làm việc cho assets theo từng vụ án
 ├── content/              # Khu vực chuẩn bị nội dung player-facing (tách biệt Owner-only)
-├── supabase/             # Khu vực chuẩn bị migrations & Edge Functions (chưa kết nối cloud)
 └── ASSET_MANIFEST.csv    # Bảng theo dõi nội bộ trạng thái & quyền truy cập assets
 ```
 
@@ -82,8 +81,7 @@ pnpm run preview
 
 - **Trạng thái:** Đã thiết lập **Official Application Base** (Build 01 + Build 02.1) trên local và đồng bộ với tài liệu nền tảng.
 - **CHƯA triển khai:**
-  - Backend / Supabase project, PostgreSQL migrations, RLS policies và Edge Functions.
-  - Authentication (Guest session phía máy chủ & Account login/registration).
+  - Backend, tài khoản người chơi và CMS chưa thuộc phạm vi frontend-only hiện tại.
   - Gameplay chính thức, kiểm định đáp án phía máy chủ và mở khóa chặng thực tế.
   - Lưu trữ tiến trình bền vững (database persistence) và hệ thống phân phối ảnh chứng cứ riêng tư (Signed URL).
   - Admin CMS, thanh toán/billing, chế độ Local Group và Online Co-op.
@@ -93,7 +91,7 @@ pnpm run preview
 ## 6. Định hướng kiến trúc dự kiến
 
 - **Frontend Hosting:** Cloudflare Pages (static hosting cho ứng dụng và public assets).
-- **Backend Platform (dự kiến):** Supabase (PostgreSQL, Auth, Private Storage, Edge Functions; Realtime chỉ xem xét khi Online Co-op vào phạm vi).
+- **Runtime hiện tại:** frontend độc lập với nội dung cục bộ; backend mới sẽ được thiết kế ở giai đoạn sau.
 - **Bảo mật nội dung (`DEC-003`):** Public catalogue/UI assets phục vụ qua static hosting; mission-gated evidence lưu trong private object storage và chỉ cấp short-lived signed URL sau khi máy chủ xác thực quyền truy cập theo phiên.
 - **Mục tiêu chi phí ban đầu:** 0 USD/tháng trong giới hạn free tier. Chi tiết tại `docs/architecture/RECOMMENDED_STACK.md` và `docs/PROJECT_STATUS.md`.
 

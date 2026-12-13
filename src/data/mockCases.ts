@@ -15,7 +15,7 @@ export const MOCK_CASE_DETAILS: CaseDetail[] = [
     id: 'case-001',
     slug: 'case-001',
     code: 'CASE_001',
-    title: 'NGƯỜI ĐƯỢC MỞ CỬA',
+    title: 'Hồ sơ P.1204',
     subtitle: 'THE UNLOCKED DOOR',
     version: 'v2.2 — Final Production Lock',
     status: 'preview',
@@ -36,7 +36,7 @@ export const MOCK_CASE_DETAILS: CaseDetail[] = [
       estimatedDuration: '45–75 phút',
     },
     publicBriefing: [
-      'CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA là hồ sơ điều tra đầu tiên được phát hành trên nền tảng Cipher. Vụ án được xây dựng theo cấu trúc đối chiếu chứng cứ nhiều tầng, nơi mọi kết luận đều phải dựa trên dữ kiện xác thực thay vì phỏng đoán cảm tính.',
+      'Hồ sơ P.1204 là một cuộc điều tra nhiều tầng, nơi mọi kết luận đều phải dựa trên dữ kiện xác thực thay vì phỏng đoán cảm tính.',
       'Trong quá trình điều tra, bạn sẽ tiếp cận hồ sơ công khai ban đầu, phân tích lời khai, đối chiếu các chi tiết kỹ thuật và hoàn thành từng nhiệm vụ để mở khóa các lớp tài liệu tiếp theo.',
       'Toàn bộ chứng cứ bị khóa, đáp án và diễn biến về sau đều được bảo vệ phía máy chủ và chỉ mở ra theo đúng tiến trình điều tra hợp lệ.',
     ],

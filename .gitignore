@@ -46,6 +46,7 @@ logs/
 private/
 owner-only/
 case-authoring-private/
+MVP/
 
 # Unreviewed generated / source assets
 assets/**/generated/

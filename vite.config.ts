@@ -4,14 +4,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': '/src',
-    },
-  },
+  resolve: { alias: { '@': '/src' } },
   server: {
-    // Local HTTP dev security headers (HSTS intentionally omitted on local HTTP;
-    // production CSP + HSTS are configured separately in public/_headers).
     headers: {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

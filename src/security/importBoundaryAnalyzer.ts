@@ -111,6 +111,7 @@ export const PLAYER_ALLOWED_MODULES: ReadonlySet<string> = new Set([
   // Shared UI & layout components
   'src/components/layout/Header.tsx',
   'src/components/layout/Footer.tsx',
+  'src/components/brand/CipherLogo.tsx',
   'src/components/ui/DocumentaryPlaceholder.tsx',
   'src/components/ui/SectionHeader.tsx',
   'src/components/ui/StatusBadge.tsx',
@@ -366,7 +367,6 @@ const NON_PACKAGE_REPO_ROOT_PREFIXES: readonly string[] = [
   'docs/',
   'assets/',
   'content/',
-  'supabase/',
 ];
 
 export function isOwnerOnlyModule(

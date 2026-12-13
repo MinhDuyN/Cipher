@@ -10,9 +10,9 @@ import { MissionPanel } from '@/features/room-preview/MissionPanel';
 import { SubmitInvestigationModal } from '@/features/room-preview/SubmitInvestigationModal';
 import { useAsyncQuery } from '@/hooks/useAsyncQuery';
 import {
-  playerSessionRepository,
   type PlayerSessionBundle,
 } from '@/services/playerSessionRepository';
+import { playerSessionRepository } from '@/services/playerSessionRepository';
 import type {
   PlayerEvidenceDTO,
   SessionBoardState,

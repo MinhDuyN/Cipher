@@ -7,17 +7,5 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RoomPreviewPage } from '@/pages/RoomPreviewPage';
 
 export function AppRouter() {
-  return (
-    <Routes>
-      {/* Standalone Investigation Room Preview — hides main website Header/Footer */}
-      <Route path="/room-preview" element={<RoomPreviewPage />} />
-
-      <Route element={<SiteLayout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/cases" element={<CataloguePage />} />
-        <Route path="/cases/:slug" element={<CaseDetailPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  );
+  return <Routes><Route path="/room-preview" element={<RoomPreviewPage />} /><Route element={<SiteLayout />}><Route path="/" element={<HomePage />} /><Route path="/cases" element={<CataloguePage />} /><Route path="/cases/:slug" element={<CaseDetailPage />} /><Route path="*" element={<NotFoundPage />} /></Route></Routes>;
 }
