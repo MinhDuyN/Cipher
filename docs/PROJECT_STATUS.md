@@ -31,3 +31,7 @@ CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA (THE UNLOCKED DOOR), v2.2 — Final Pr
 ## Repository snapshot
 - Remote: `https://github.com/MinhDuyN/Cipher.git` (Private), branch `main`.
 - No cloud resources provisioned; no billing enabled.
+
+
+> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+

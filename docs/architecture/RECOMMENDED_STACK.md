@@ -68,3 +68,7 @@ Official references:
 - Supabase inactivity pausing is a real operational limitation. For a public launch, monitor availability and decide whether to pay or migrate hosting when usage justifies it.
 - Free tiers do not guarantee SLA, backups or support.
 - Before enabling public accounts, review auth email delivery, abuse protection, rate limits, privacy and backup requirements.
+
+
+> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+

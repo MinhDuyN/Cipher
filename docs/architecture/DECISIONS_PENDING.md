@@ -24,3 +24,7 @@
 | Domain | Decide after product/brand validation | DEFERRED |
 
 Do not provision cloud resources, enable billing, or implement backend/production gameplay until explicitly approved by the Product Owner.
+
+
+> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+DEC-003 provider decision is superseded by BACKEND_SPEC v1; spoiler protection remains required.
