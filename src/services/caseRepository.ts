@@ -14,7 +14,7 @@ import type {
  * Security rule:
  * - Only exposes PUBLIC, non-spoiler catalogue and case introduction DTOs.
  * - Mock implementation conforms to the exact same async contract that a future
- *   Supabase / API adapter will implement, so UI components require no rewrite.
+ *   A future API adapter can implement the same contract without rewriting UI.
  */
 export interface CaseRepository {
   listCases(

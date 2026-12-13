@@ -61,7 +61,7 @@ export interface PlayerSessionBundle {
  *
  * Security & architecture rules:
  * - Async, provider-independent boundary; Phase B can swap mockPlayerSessionRepository
- *   with a Supabase / Edge Functions adapter without rewriting Evidence Board UI.
+ *   with a future API adapter without rewriting Evidence Board UI.
  * - LOCKED evidence items are mapped strictly to the LOCKED branch of PlayerEvidenceDTO
  *   (zero contentMarkdown, zero summary, zero asset URLs).
  * - Does NOT generate fake signed URLs (assetSignedUrls stays empty until Phase B DEC-003).
