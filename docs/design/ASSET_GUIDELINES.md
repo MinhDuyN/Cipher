@@ -15,7 +15,7 @@ These folders are organizational working locations, not a declaration that every
 - `assets/cases/CASE_001/ui/`
 - `assets/cases/CASE_001/audio/`
 
-Never copy `evidence/` wholesale into frontend public directories. Do not store large media in PostgreSQL.
+Never copy `evidence/` wholesale into frontend public directories. Do not store large binary media blobs directly inside relational tables.
 
 ## Manifest and approval
 `ASSET_MANIFEST.csv` is an internal tracking manifest (not a public manifest). It must not contain private storage keys, signed URLs, secrets, or sensitive absolute local paths.
