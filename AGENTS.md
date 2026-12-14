@@ -27,3 +27,7 @@ Bạn là implementation and verification agent. Product Owner quyết định s
 
 ## Current authorization
 Repository đã thiết lập Official Application Base (Build 01 + Build 02.1). Mọi tác vụ phát triển tính năng mới, backend/Supabase provisioning, billing activation, deployment, commit hoặc push đều cần chỉ thị cụ thể từ Product Owner.
+
+
+> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+

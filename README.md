@@ -103,3 +103,12 @@ pnpm run preview
 2. Tuyệt đối không đưa Owner Master Script, đáp án, hung thủ, động cơ ẩn hoặc chứng cứ bị khóa vào frontend bundle, static assets hoặc public files.
 3. Không tạo cloud resource, bật billing hoặc thêm dịch vụ trả phí khi chưa được Product Owner duyệt.
 4. Không tự mở rộng phạm vi task hoặc refactor ngoài yêu cầu.
+
+## Setup trên máy mới
+
+- Yêu cầu Node.js và pnpm.
+- Chạy `pnpm install`.
+- Chạy `pnpm dev` để mở frontend local.
+- Chạy `pnpm test`, `pnpm run typecheck` và `pnpm run build` để kiểm tra.
+- `MVP/` chứa canon/đáp án và không nằm trong Git; cần sao chép riêng.
+- Backend ASP.NET Core 10 + PostgreSQL sẽ được bổ sung sau; xem `docs/architecture/BACKEND_SPEC.md`.
