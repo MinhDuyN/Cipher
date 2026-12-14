@@ -1,3 +1,5 @@
+Tham chiếu cũ — sẽ được thay khi thiết kế lại backend
+
 # TRINH THÁM — BACKEND, DATABASE & ADMIN SPECIFICATION
 **Phiên bản:** 1.0  
 **Mục đích:** Làm tài liệu nguồn để triển khai Backend + Database + Admin cho game điều tra một người chơi.  

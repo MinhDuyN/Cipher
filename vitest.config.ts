@@ -10,7 +10,6 @@ export default defineConfig({
     environment: 'node',
     include: [
       'src/**/__tests__/**/*.test.ts',
-      'supabase/**/__tests__/**/*.test.ts',
     ],
   },
 });

@@ -8,7 +8,7 @@ Bạn là implementation and verification agent. Product Owner quyết định s
 - Không code khi task chỉ yêu cầu inspect/review.
 - Không thay đổi `CASE_001 v2.2 Final Production Lock` (cốt truyện, nhân vật, mốc thời gian, chứng cứ, hung thủ, động cơ, kết thúc).
 - Không gửi Owner Master Script, đáp án, hung thủ, động cơ bí mật hoặc evidence chưa mở khóa xuống frontend/client bundle.
-- Client-side hiding không phải access control. Nội dung bị khóa phải được kiểm soát ở server/database policy; mission-gated evidence bắt buộc lưu trong private object storage và xác thực phía máy chủ trước khi cấp short-lived signed URL (`DEC-003`).
+- Client-side hiding không phải access control. Nội dung bị khóa phải được kiểm soát ở phía máy chủ khi backend được thiết kế lại (Backend chưa triển khai, đang thiết kế lại).
 - Không tự quyết định công nghệ backend, schema, auth, billing, hosting hoặc realtime ngoài quyết định đã duyệt.
 - Không đăng ký dịch vụ, tạo cloud resource, bật billing, thêm thẻ thanh toán hoặc phát sinh chi phí nếu chưa được Product Owner cho phép.
 - Không cài package không cần thiết, chạy migration, deploy, commit, push hoặc chạy destructive command nếu chưa được giao rõ.
@@ -26,8 +26,7 @@ Bạn là implementation and verification agent. Product Owner quyết định s
 6. Báo cáo file thay đổi, lệnh chạy, kết quả kiểm thử thực tế, vấn đề còn lại và quyết định cần PO duyệt.
 
 ## Current authorization
-Repository đã thiết lập Official Application Base (Build 01 + Build 02.1). Mọi tác vụ phát triển tính năng mới, backend/Supabase provisioning, billing activation, deployment, commit hoặc push đều cần chỉ thị cụ thể từ Product Owner.
+Repository đã thiết lập Official Frontend Base (Build 01 + Build 02.1). Mọi tác vụ phát triển tính năng mới, backend provisioning, billing activation, deployment, commit hoặc push đều cần chỉ thị cụ thể từ Product Owner.
 
-
-> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+> Backend chưa triển khai, đang thiết kế lại. Xem `docs/architecture/BACKEND_SPEC.md` như tài liệu tham chiếu cũ.
 

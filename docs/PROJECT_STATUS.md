@@ -8,7 +8,7 @@ Official Application Base Established — Build 01 (Website Foundation & Homepag
 - Community-oriented web detective games; target catalogue ~5–10 cases.
 - **DEC-001 (Approved):** MVP supports Solo play for Guest and Account; Local Group and Online Co-op are deferred.
 - **DEC-002 (Approved):** Complete CASE_001 first; design a reusable engine/data model for ~5–10 cases.
-- **DEC-003 (Approved):** Mission-gated evidence uses private object storage; server authorization is required before issuing a short-lived signed URL.
+- **DEC-003 (Approved):** Mission-gated evidence phải được bảo vệ phía máy chủ trước khi cấp quyền truy cập (Backend chưa triển khai, đang thiết kế lại).
 - Initial operating cost target: $0/month within free-tier quotas. Future monetization must be additive (entitlements/plans) without rewriting core game logic.
 
 ## Canon
@@ -20,18 +20,16 @@ CASE_001 — NGƯỜI ĐƯỢC MỞ CỬA (THE UNLOCKED DOOR), v2.2 — Final Pr
 - Clean repository boundary (`src/services/caseRepository.ts`) ready for future backend integration.
 
 ## Not yet implemented / Pending approval
-- Backend platform provisioning (Supabase PostgreSQL, Auth, Private Storage, Edge Functions).
-- Database schema, RLS policies, and API contracts.
+- Backend chưa triển khai, đang thiết kế lại (database, auth, storage, API contracts).
 - Production gameplay engine, server-side answer validation, and mission unlock execution.
 - Guest session credential mechanism, expiry/cleanup, and Account history persistence.
 - Official CASE_001 canon data mapping and approved visual assets.
-- Cloudflare Pages deployment, custom domain, and branch/PR policy.
+- Frontend hosting deployment, custom domain, and branch/PR policy.
 - Billing/payment integration, Local Group, Online Co-op, and Realtime (deferred).
 
 ## Repository snapshot
 - Remote: `https://github.com/MinhDuyN/Cipher.git` (Private), branch `main`.
 - No cloud resources provisioned; no billing enabled.
 
-
-> Current backend direction: ASP.NET Core 10 + PostgreSQL + EF Core, storage cùng máy chủ — xem docs/architecture/BACKEND_SPEC.md; backend chưa triển khai. Legacy Supabase references in this file are historical only.
+> Backend chưa triển khai, đang thiết kế lại. `docs/architecture/BACKEND_SPEC.md` chỉ giữ làm tham chiếu cũ.
 

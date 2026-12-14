@@ -16,7 +16,7 @@ Cipher is a platform/catalogue; CASE_001 is one case inside it. Target approxima
 
 ## Content separation
 - Public catalogue data can be delivered to the browser.
-- Player-facing evidence is delivered only when unlocked for that session/player; mission-gated media uses private object storage and short-lived signed URLs (`DEC-003`).
+- Player-facing evidence is delivered only when unlocked for that session/player; mission-gated media protection belongs to the server layer (Backend chưa triển khai, đang thiết kế lại, `DEC-003`).
 - Owner-only master script, answer key and hidden solution are never part of public assets or normal player API payloads.
 - Mission pass and final accusation must be validated by trusted server-side logic.
 

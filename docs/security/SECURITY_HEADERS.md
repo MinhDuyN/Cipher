@@ -14,7 +14,7 @@
 | `style-src-attr` | `'unsafe-inline'` | Scoped **only** to HTML `style="..."` attributes required by dynamic React coordinates/progress bars (`EvidenceBoard`, `BoardEvidenceCard`, `DocumentViewerModal`, `CommandBar`, `MissionPanel`). |
 | `font-src` | `'self' https://fonts.gstatic.com` | Serves Google Fonts WOFF2 (`Be Vietnam Pro`, `Lora`, `JetBrains Mono`). |
 | `img-src` | `'self' data: https:` | Supports local images and future Phase B HTTPS signed asset URLs (`DEC-003`). **Phase B action:** tighten `https:` to the exact approved storage origin(s). |
-| `connect-src` | `'self'` | No external APIs in current frontend base. **Phase B action:** add the exact Supabase API origin. |
+| `connect-src` | `'self'` | No external APIs in current frontend base. Backend chưa triển khai, đang thiết kế lại. |
 | `object-src` / `base-uri` / `form-action` | `'none'` / `'self'` / `'self'` | Prevents Flash/plugin execution, `<base>` hijacking, and cross-origin form exfiltration. |
 | `frame-ancestors` + `X-Frame-Options` | `'none'` + `DENY` | Prevents clickjacking across modern and legacy browsers. |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Enforces HTTPS on production hosting only. |
